@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Yours — UX Designer Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Caveat:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --serif:'Instrument Serif',Georgia,serif;
+  --sans:'DM Sans',sans-serif;
+  --hand:'Caveat',cursive;
+  --bg:#f5f3ee;--bg2:#edeae2;
+  --ink:#1a1916;--ink2:#5a5850;--ink3:#9a9790;
+  --border:rgba(26,25,22,0.12);
+  --green:#2d6a4f;--green-bg:#d8f3dc;
+  --amber:#92400e;--amber-bg:#fef3c7;
+  --blue:#1e3a5f;--blue-bg:#dbeafe;
+  --pink-bg:#fce7f3;--pink:#9f1239;
+  --metric-up:#16a34a;--metric-down:#dc2626;
+  --radius:14px;--radius-sm:8px;
+}
+html,body{height:100%;font-family:var(--sans);background:var(--bg);color:var(--ink);overflow:hidden;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:52px;background:rgba(245,243,238,0.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
+.nav-brand{font-family:var(--hand);font-size:20px;font-weight:600;color:var(--ink);cursor:pointer;background:none;border:none;}
+.nav-links{display:flex;gap:0;list-style:none;}
+.nav-links li button{background:none;border:none;padding:6px 13px;font-size:13px;font-family:var(--sans);color:var(--ink2);cursor:pointer;border-radius:20px;transition:all .2s;}
+.nav-links li button:hover,.nav-links li button.active{background:var(--ink);color:var(--bg);}
+
+/* ── PAGE SHELL ── */
+.page{position:fixed;inset:52px 0 0 0;opacity:0;pointer-events:none;transition:opacity .3s ease;}
+.page.active{opacity:1;pointer-events:all;}
+
+/* ── HOME ── */
+#page-home{overflow:hidden;}
+.home-top{position:absolute;top:0;left:0;right:0;display:flex;flex-direction:column;align-items:center;padding-top:44px;z-index:2;pointer-events:none;}
+.home-headline{font-family:var(--hand);font-size:clamp(34px,4.5vw,56px);font-weight:600;color:var(--ink);text-align:center;margin-bottom:8px;}
+.home-sub{font-size:13px;color:var(--ink2);text-align:center;margin-bottom:6px;}
+.home-cta{font-size:11px;letter-spacing:.1em;color:var(--ink3);text-align:center;}
+#neural-wrap{position:absolute;inset:0;}
+#neural-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+
+/* floating words */
+.float-word{position:absolute;font-family:var(--hand);font-size:13px;color:var(--ink3);opacity:0;pointer-events:none;white-space:nowrap;animation:floatDrift linear infinite;}
+@keyframes floatDrift{0%{opacity:0;transform:translateY(0) rotate(var(--r));}10%{opacity:.55;}80%{opacity:.35;}100%{opacity:0;transform:translateY(-80px) rotate(var(--r));}}
+
+/* ── WORLD NODES ── */
+.world-node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;transition:transform .25s cubic-bezier(.34,1.56,.64,1);z-index:10;}
+.world-node:hover{transform:translate(-50%,-50%) scale(1.1);}
+.world-circle{border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px solid rgba(0,0,0,0.09);box-shadow:0 2px 12px rgba(0,0,0,.06);transition:box-shadow .25s;position:relative;}
+.world-node:hover .world-circle{box-shadow:0 8px 28px rgba(0,0,0,.13);}
+.world-label{font-size:11.5px;color:var(--ink2);white-space:nowrap;text-align:center;}
+@keyframes pulse{0%{transform:scale(1);opacity:.45;}100%{transform:scale(1.75);opacity:0;}}
+.pulse-ring{position:absolute;inset:-1px;border-radius:50%;border:1.5px solid currentColor;animation:pulse 3s ease-out infinite;pointer-events:none;}
+.world-node:nth-child(2) .pulse-ring{animation-delay:.5s;}
+.world-node:nth-child(3) .pulse-ring{animation-delay:1s;}
+.world-node:nth-child(4) .pulse-ring{animation-delay:1.5s;}
+.world-node:nth-child(5) .pulse-ring{animation-delay:.8s;}
+.world-node:nth-child(6) .pulse-ring{animation-delay:.3s;}
+
+/* ── INNER PAGES ── */
+.inner-page{height:100%;overflow-y:auto;padding:40px 0 80px;scrollbar-width:thin;scrollbar-color:var(--border) transparent;}
+.inner-content{max-width:720px;margin:0 auto;padding:0 2rem;}
+.back-btn{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink3);cursor:pointer;margin-bottom:26px;background:none;border:none;font-family:var(--sans);padding:0;transition:color .15s;}
+.back-btn:hover{color:var(--ink);}
+.section-title{font-family:var(--serif);font-size:clamp(26px,3.5vw,36px);font-style:italic;color:var(--ink);margin-bottom:6px;}
+.section-desc{font-size:14px;color:var(--ink2);margin-bottom:30px;line-height:1.6;}
+
+/* ── SVG ILLUSTRATION ZONES ── */
+.card-illus{width:100%;height:120px;border-radius:var(--radius) var(--radius) 0 0;overflow:hidden;display:block;}
+
+/* ── WORKSHOP CARDS ── */
+.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.project-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s;}
+.project-card:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(0,0,0,.1);}
+.project-body{padding:14px;}
+.project-meta{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:5px;}
+.project-title{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:6px;line-height:1.4;}
+.project-desc{font-size:12px;color:var(--ink2);line-height:1.5;margin-bottom:10px;}
+.metric{font-size:15px;font-weight:500;}
+.metric.up{color:var(--metric-up);}
+.metric.down{color:var(--metric-down);}
+.metric-label{font-size:11px;color:var(--ink3);display:block;}
+
+/* ── LAB CARDS ── */
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.lab-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s;}
+.lab-card:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(0,0,0,.1);}
+.lab-card-body{padding:16px;position:relative;}
+.lab-status-dot{position:absolute;top:14px;right:14px;width:8px;height:8px;border-radius:50%;}
+.dot-green{background:#22c55e;}.dot-amber{background:#f59e0b;}
+.lab-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;}
+.tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:20px;border:1px solid var(--border);color:var(--ink2);background:var(--bg);}
+.tag.ai{background:var(--green-bg);color:var(--green);border-color:transparent;}
+.lab-title{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:6px;line-height:1.4;}
+.lab-desc{font-size:12px;color:var(--ink2);line-height:1.5;margin-bottom:12px;}
+.lab-chips{display:flex;flex-wrap:wrap;gap:5px;}
+.chip{display:inline-block;font-size:10px;padding:2px 8px;border-radius:4px;background:var(--bg2);color:var(--ink2);}
+
+/* ── NAPKIN ── */
+.filter-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px;}
+.filter-pill{padding:5px 14px;border-radius:20px;font-size:12px;border:1px solid var(--border);cursor:pointer;background:#fff;color:var(--ink2);font-family:var(--sans);transition:all .15s;}
+.filter-pill.active{background:var(--ink);color:var(--bg);border-color:var(--ink);}
+.napkin-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.napkin-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);padding:18px;cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative;}
+.napkin-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;border-radius:3px 0 0 3px;background:#f59e0b;}
+.napkin-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.07);}
+.napkin-meta{font-family:var(--hand);font-size:12px;color:var(--ink3);margin-bottom:6px;}
+.napkin-title{font-family:var(--hand);font-size:20px;font-weight:600;color:var(--ink);margin-bottom:8px;line-height:1.2;}
+.napkin-desc{font-size:12px;color:var(--ink2);line-height:1.55;margin-bottom:12px;}
+.napkin-footer{display:flex;align-items:center;justify-content:space-between;}
+.napkin-chips{display:flex;gap:5px;flex-wrap:wrap;}
+.stars{color:#f59e0b;font-size:11px;}
+
+/* ── STAGE ── */
+.timeline-wrap{position:relative;margin-bottom:24px;padding:12px 0 8px;}
+.timeline-track{display:flex;align-items:center;overflow-x:auto;scrollbar-width:none;cursor:grab;user-select:none;padding:4px;}
+.timeline-track:active{cursor:grabbing;}
+.timeline-track::-webkit-scrollbar{display:none;}
+.timeline-line{flex:1;height:1px;background:var(--border);min-width:36px;}
+.timeline-dot{width:10px;height:10px;border-radius:50%;background:var(--bg2);border:2px solid var(--ink3);flex-shrink:0;cursor:pointer;transition:all .2s;}
+.timeline-dot.active{background:var(--ink);border-color:var(--ink);transform:scale(1.3);}
+.timeline-dot:hover{background:var(--ink);border-color:var(--ink);}
+.timeline-years{display:flex;justify-content:space-between;padding:4px 4px 0;font-size:11px;color:var(--ink3);}
+.timeline-hint{font-size:11px;color:var(--ink3);text-align:center;margin-top:4px;}
+.stage-events{background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:20px;}
+.stage-event{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;border-bottom:1px solid var(--border);transition:background .15s;}
+.stage-event:last-child{border-bottom:none;}
+.stage-event:hover{background:var(--bg);}
+.event-icon{font-size:18px;flex-shrink:0;margin-top:2px;}
+.event-body{flex:1;}
+.event-title{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:3px;}
+.event-desc{font-size:12px;color:var(--ink2);line-height:1.5;margin-bottom:6px;}
+.event-year{font-family:var(--serif);font-size:20px;font-style:italic;color:var(--bg2);flex-shrink:0;}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.stat-box{background:#fff;border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px 10px;text-align:center;}
+.stat-num{font-family:var(--serif);font-size:28px;font-style:italic;color:var(--ink);display:block;line-height:1;margin-bottom:4px;}
+.stat-label{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);}
+
+/* ── GARDEN ── */
+.garden-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px;}
+.garden-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:20px 14px 16px;text-align:center;cursor:pointer;transition:transform .2s;}
+.garden-card:hover{transform:translateY(-3px);}
+.garden-icon{font-size:26px;margin-bottom:10px;display:block;}
+.garden-name{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:6px;}
+.garden-desc{font-size:12px;color:var(--ink2);line-height:1.5;}
+.garden-why{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;border-left:3px solid var(--ink);}
+.garden-why-label{font-size:11px;font-weight:500;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;}
+.garden-why-text{font-size:13px;color:var(--ink2);line-height:1.65;font-style:italic;}
+
+/* ── GALLERY ── */
+.masonry{columns:3;column-gap:12px;}
+.gallery-item{break-inside:avoid;margin-bottom:12px;border-radius:var(--radius-sm);overflow:hidden;cursor:pointer;position:relative;transition:transform .2s;}
+.gallery-item:hover{transform:scale(1.02);}
+.gallery-thumb{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:28px;border:1px solid var(--border);}
+.gallery-item:nth-child(2) .gallery-thumb{aspect-ratio:1/1.4;}
+.gallery-item:nth-child(4) .gallery-thumb{aspect-ratio:1/1.2;}
+.gallery-item:nth-child(7) .gallery-thumb{aspect-ratio:1/1.3;}
+.gallery-label{position:absolute;bottom:0;left:0;right:0;background:rgba(255,255,255,.92);padding:6px 10px;font-size:11px;color:var(--ink);font-weight:500;opacity:0;transition:opacity .2s;}
+.gallery-item:hover .gallery-label{opacity:1;}
+.gallery-type-badge{position:absolute;top:8px;left:8px;font-size:9px;padding:2px 7px;border-radius:10px;background:rgba(255,255,255,.92);color:var(--ink2);font-weight:500;text-transform:uppercase;letter-spacing:.05em;}
+
+/* ══════════════════════════════════
+   CASE STUDY DETAIL PAGE
+══════════════════════════════════ */
+#page-casestudy{z-index:250;}
+.cs-wrap{height:100%;overflow-y:auto;position:relative;}
+
+/* scroll progress */
+.cs-progress{position:sticky;top:0;left:0;right:0;height:3px;background:rgba(0,0,0,.08);z-index:50;}
+.cs-progress-fill{height:100%;width:0%;transition:width .1s linear;border-radius:0 2px 2px 0;}
+
+/* top nav */
+.cs-topnav{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;background:rgba(245,243,238,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);position:sticky;top:3px;z-index:40;}
+.cs-back{font-size:12px;color:var(--ink3);cursor:pointer;background:none;border:none;font-family:var(--sans);transition:color .15s;}
+.cs-back:hover{color:var(--ink);}
+.cs-nav-title{font-size:13px;font-weight:500;color:var(--ink);}
+.cs-nav-count{font-size:12px;color:var(--ink3);}
+
+/* hero */
+.cs-hero{padding:48px 48px 36px;position:relative;overflow:hidden;}
+.cs-hero-shapes{position:absolute;right:0;top:0;bottom:0;width:45%;opacity:.18;pointer-events:none;}
+.cs-eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;font-weight:500;}
+.cs-hero-title{font-family:var(--serif);font-size:clamp(24px,3.5vw,40px);font-style:italic;color:var(--ink);line-height:1.2;max-width:520px;margin-bottom:14px;}
+.cs-hero-annotation{font-family:var(--hand);font-size:18px;display:inline-block;transform:rotate(-1.5deg);margin-bottom:0;opacity:.85;}
+
+/* tldr strip */
+.cs-tldr{display:flex;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.cs-tldr-cell{flex:1;padding:16px 24px;border-right:1px solid var(--border);}
+.cs-tldr-cell:last-child{border-right:none;}
+.cs-tldr-label{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:4px;}
+.cs-tldr-value{font-size:14px;font-weight:500;color:var(--ink);}
+
+/* body with side timeline */
+.cs-body{display:flex;}
+.cs-sidebar{width:100px;flex-shrink:0;padding:32px 0 32px 24px;border-right:1px solid var(--border);background:#fff;position:sticky;top:0;align-self:flex-start;max-height:calc(100vh - 160px);}
+.cs-tl-step{display:flex;flex-direction:column;align-items:flex-start;padding-bottom:28px;position:relative;}
+.cs-tl-step:last-child{padding-bottom:0;}
+.cs-tl-step::after{content:'';position:absolute;left:5px;top:14px;width:1px;height:calc(100% - 6px);background:var(--border);}
+.cs-tl-step:last-child::after{display:none;}
+.cs-tl-dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--border);background:var(--bg);flex-shrink:0;margin-bottom:5px;z-index:1;transition:all .3s;}
+.cs-tl-dot.active{background:var(--ink);border-color:var(--ink);}
+.cs-tl-label{font-size:10px;color:var(--ink3);line-height:1.3;transition:color .3s;}
+.cs-tl-label.active{color:var(--ink);font-weight:500;}
+
+/* content */
+.cs-content{flex:1;padding:40px 40px 40px 36px;background:#fff;}
+.cs-section{margin-bottom:44px;}
+.cs-section-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px;}
+.cs-section-title{font-family:var(--serif);font-size:22px;font-style:italic;color:var(--ink);margin-bottom:12px;}
+.cs-body-text{font-size:14px;color:var(--ink2);line-height:1.75;margin-bottom:14px;}
+
+/* user quote */
+.cs-quote{background:var(--amber-bg);border-left:3px solid #f59e0b;border-radius:0 10px 10px 0;padding:14px 18px;margin:16px 0;}
+.cs-quote-text{font-family:var(--hand);font-size:18px;color:var(--amber);line-height:1.4;}
+.cs-quote-attr{font-size:11px;color:#b45309;margin-top:6px;font-style:italic;}
+
+/* insight chips */
+.insight-row{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0;}
+.insight-chip{font-size:11px;padding:4px 12px;border-radius:20px;background:var(--bg2);color:var(--ink2);border:1px solid var(--border);}
+.insight-chip.rejected{background:#fff0f0;color:#9f1239;border-color:rgba(159,18,57,.15);}
+
+/* ── HI-FI SCREEN SHOWCASE ── */
+.hifi-section{margin:24px 0;}
+.hifi-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:14px;}
+
+/* phone mockup */
+.phone-row{display:flex;gap:16px;align-items:flex-start;overflow-x:auto;padding-bottom:8px;}
+.phone-mock{flex-shrink:0;width:180px;}
+.phone-frame{background:#1a1916;border-radius:28px;padding:8px;box-shadow:0 8px 32px rgba(0,0,0,.18);}
+.phone-screen{background:#fff;border-radius:22px;overflow:hidden;aspect-ratio:9/19;}
+.phone-notch{height:24px;background:#1a1916;display:flex;align-items:center;justify-content:center;}
+.phone-notch-pill{width:60px;height:8px;background:#2a2a2a;border-radius:4px;}
+.phone-caption{font-size:11px;color:var(--ink3);text-align:center;margin-top:8px;}
+
+/* desktop mockup */
+.desktop-mock{background:#fff;border-radius:12px;border:1px solid var(--border);overflow:hidden;margin:16px 0;box-shadow:0 4px 20px rgba(0,0,0,.06);}
+.desktop-bar{height:32px;background:#edeae2;display:flex;align-items:center;padding:0 12px;gap:6px;border-bottom:1px solid var(--border);}
+.desktop-dot{width:10px;height:10px;border-radius:50%;}
+.desktop-url{flex:1;background:#fff;border-radius:4px;height:18px;margin:0 12px;border:1px solid var(--border);display:flex;align-items:center;padding:0 8px;}
+.desktop-url-text{font-size:9px;color:var(--ink3);}
+.desktop-screen{padding:0;}
+
+/* screen UI elements */
+.screen-nav{height:36px;background:#fff;display:flex;align-items:center;padding:0 14px;gap:8px;border-bottom:1px solid rgba(0,0,0,.07);}
+.screen-nav-logo{width:20px;height:20px;border-radius:4px;background:var(--green);display:flex;align-items:center;justify-content:center;}
+.screen-nav-logo span{font-size:9px;color:#fff;font-weight:600;}
+.screen-nav-links{display:flex;gap:10px;margin-left:auto;}
+.screen-nav-link{font-size:9px;color:var(--ink3);}
+.screen-hero{background:var(--green-bg);padding:16px 14px 12px;}
+.screen-hero-eyebrow{font-size:8px;color:var(--green);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px;}
+.screen-hero-title{font-size:13px;font-weight:500;color:var(--ink);line-height:1.3;margin-bottom:6px;}
+.screen-hero-sub{font-size:9px;color:var(--ink2);margin-bottom:10px;}
+.screen-btn{display:inline-block;font-size:8px;padding:5px 10px;background:var(--green);color:#fff;border-radius:4px;}
+.screen-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:10px 14px;}
+.screen-card{background:var(--bg2);border-radius:6px;padding:8px;border:1px solid var(--border);}
+.screen-card-dot{width:8px;height:8px;border-radius:50%;margin-bottom:5px;}
+.screen-card-title{font-size:8px;font-weight:500;color:var(--ink);margin-bottom:3px;}
+.screen-card-sub{font-size:7px;color:var(--ink3);}
+.screen-chart-area{padding:10px 14px;border-top:1px solid var(--border);}
+.screen-chart-label{font-size:8px;color:var(--ink3);margin-bottom:6px;}
+.screen-chart{height:44px;display:flex;align-items:flex-end;gap:4px;}
+.screen-bar{flex:1;border-radius:3px 3px 0 0;}
+
+/* journey map mockup */
+.journey-mock{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px;margin:12px 0;}
+.journey-phases{display:flex;gap:0;margin-bottom:10px;}
+.journey-phase{flex:1;text-align:center;padding:6px 4px;font-size:8px;color:#fff;font-weight:500;}
+.journey-emotions{display:flex;gap:0;align-items:flex-end;height:48px;padding:4px 0;}
+.journey-dot{flex:1;display:flex;justify-content:center;align-items:flex-end;}
+.emotion-circle{width:10px;height:10px;border-radius:50%;}
+.journey-quote-strip{font-size:9px;color:var(--ink3);font-style:italic;border-top:1px solid var(--border);padding-top:8px;}
+
+/* token checker mockup */
+.token-mock{background:#1a1916;border-radius:10px;padding:14px;color:#f5f3ee;margin:12px 0;}
+.token-mock-title{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#9a9790;margin-bottom:10px;}
+.token-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;background:rgba(255,255,255,.05);border-radius:6px;padding:8px 10px;}
+.token-swatch{width:28px;height:28px;border-radius:4px;flex-shrink:0;}
+.token-info{flex:1;}
+.token-name{font-size:9px;color:#d3d1c7;margin-bottom:2px;}
+.token-ratio{font-size:11px;font-weight:500;}
+.token-badge{font-size:8px;padding:2px 7px;border-radius:10px;font-weight:500;}
+.pass{color:#22c55e;background:rgba(34,197,94,.12);}
+.fail{color:#ef4444;background:rgba(239,68,68,.12);}
+.token-suggestion{font-size:8px;color:#9a9790;margin-top:3px;}
+
+/* outcome metrics */
+.outcome-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0;}
+.outcome-cell{border-radius:10px;padding:14px 12px;text-align:center;}
+.outcome-num{font-family:var(--serif);font-size:28px;font-style:italic;display:block;margin-bottom:3px;}
+.outcome-label{font-size:10px;opacity:.8;}
+
+/* reflection */
+.cs-reflection{background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:24px 28px;margin:24px 0;}
+.cs-reflection-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;}
+.cs-reflection-text{font-family:var(--serif);font-size:18px;font-style:italic;line-height:1.6;color:#f5f3ee;}
+
+/* next project footer */
+.cs-next{display:flex;align-items:center;justify-content:space-between;padding:20px 40px;background:var(--bg2);border-top:1px solid var(--border);cursor:pointer;transition:background .2s;}
+.cs-next:hover{background:#dbd8d0;}
+.cs-next-label{font-size:11px;color:var(--ink3);margin-bottom:3px;}
+.cs-next-title{font-size:14px;font-weight:500;color:var(--ink);}
+.cs-next-arrow{font-size:22px;color:var(--ink);}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <button class="nav-brand" onclick="showPage('home')">Yours ✦</button>
+  <ul class="nav-links">
+    <li><button onclick="showPage('workshop')" id="nav-workshop">Work</button></li>
+    <li><button onclick="showPage('lab')" id="nav-lab">Lab</button></li>
+    <li><button onclick="showPage('napkin')" id="nav-napkin">Napkin</button></li>
+    <li><button onclick="showPage('stage')" id="nav-stage">Stage</button></li>
+    <li><button onclick="showPage('garden')" id="nav-garden">Garden</button></li>
+    <li><button onclick="showPage('gallery')" id="nav-gallery">Gallery</button></li>
+  </ul>
+</nav>
+
+<!-- ═══════ HOME ═══════ -->
+<div class="page active" id="page-home">
+  <div class="home-top">
+    <h1 class="home-headline">I design for humans.</h1>
+    <p class="home-sub">10 years · UX Designer · Chennai — exploring the world one pixel at a time</p>
+    <p class="home-cta">✦ CLICK A WORLD TO BEGIN</p>
+  </div>
+  <div id="neural-wrap">
+    <svg id="neural-svg"></svg>
+    <!-- floating words injected by JS -->
+
+    <div class="world-node" id="node-gallery" style="left:15%;top:52%;" onclick="showPage('gallery')">
+      <div class="world-circle" style="width:80px;height:80px;background:#fce7f3;color:#9f1239;"><div class="pulse-ring"></div><span style="font-size:28px;z-index:1;">🖼</span></div>
+      <span class="world-label">The Gallery</span>
+    </div>
+    <div class="world-node" id="node-workshop" style="left:29%;top:36%;" onclick="showPage('workshop')">
+      <div class="world-circle" style="width:78px;height:78px;background:#d8f3dc;color:#2d6a4f;"><div class="pulse-ring"></div><span style="font-size:28px;z-index:1;">📦</span></div>
+      <span class="world-label">The Workshop</span>
+    </div>
+    <div class="world-node" id="node-lab" style="left:50%;top:30%;" onclick="showPage('lab')">
+      <div class="world-circle" style="width:88px;height:88px;background:#dbeafe;color:#1e3a5f;"><div class="pulse-ring"></div><span style="font-size:30px;z-index:1;">🧪</span></div>
+      <span class="world-label">The Lab</span>
+    </div>
+    <div class="world-node" id="node-napkin" style="left:71%;top:36%;" onclick="showPage('napkin')">
+      <div class="world-circle" style="width:74px;height:74px;background:#fef3c7;color:#92400e;"><div class="pulse-ring"></div><span style="font-size:26px;z-index:1;">✏️</span></div>
+      <span class="world-label">The Napkin</span>
+    </div>
+    <div class="world-node" id="node-stage" style="left:85%;top:52%;" onclick="showPage('stage')">
+      <div class="world-circle" style="width:82px;height:82px;background:#fef9c3;color:#713f12;"><div class="pulse-ring"></div><span style="font-size:30px;z-index:1;">🏆</span></div>
+      <span class="world-label">The Stage</span>
+    </div>
+    <div class="world-node" id="node-garden" style="left:50%;top:78%;" onclick="showPage('garden')">
+      <div class="world-circle" style="width:74px;height:74px;background:#d8f3dc;color:#2d6a4f;"><div class="pulse-ring"></div><span style="font-size:26px;z-index:1;">🌿</span></div>
+      <span class="world-label">The Garden</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ WORKSHOP ═══════ -->
+<div class="page" id="page-workshop">
+  <div class="inner-page"><div class="inner-content">
+    <button class="back-btn" onclick="showPage('home')">← back to universe</button>
+    <h2 class="section-title">The Workshop</h2>
+    <p class="section-desc">Real problems. Real humans. Real impact. Ten years of turning complexity into clarity.</p>
+    <div class="project-grid">
+      <div class="project-card" onclick="openCase('checkout')">
+        <svg class="card-illus" viewBox="0 0 300 120" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="120" fill="#d8f3dc"/><circle cx="240" cy="20" r="60" fill="#b7e4c7" opacity=".7"/><circle cx="60" cy="100" r="50" fill="#95d5b2" opacity=".5"/><rect x="80" y="30" width="140" height="60" rx="8" fill="#fff" opacity=".6"/><rect x="95" y="44" width="80" height="8" rx="4" fill="#52b788" opacity=".7"/><rect x="95" y="58" width="50" height="6" rx="3" fill="#74c69d" opacity=".5"/><rect x="185" y="54" width="24" height="12" rx="6" fill="#2d6a4f" opacity=".8"/></svg>
+        <div class="project-body">
+          <p class="project-meta">E-Commerce · Mobile</p>
+          <p class="project-title">Reimagining the checkout flow for 12M users</p>
+          <p class="project-desc">Reduced drop-off by redesigning the cart experience — rooted in 3 weeks of contextual inquiry.</p>
+          <span class="metric down">↓ 38%</span><span class="metric-label">drop-off rate</span>
+        </div>
+      </div>
+      <div class="project-card" onclick="openCase('dashboard')">
+        <svg class="card-illus" viewBox="0 0 300 120" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="120" fill="#dbeafe"/><circle cx="260" cy="-10" r="70" fill="#bfdbfe" opacity=".6"/><rect x="20" y="20" width="260" height="80" rx="8" fill="#fff" opacity=".55"/><rect x="34" y="34" width="60" height="12" rx="4" fill="#3b82f6" opacity=".4"/><rect x="34" y="52" width="100" height="6" rx="3" fill="#93c5fd" opacity=".5"/><rect x="34" y="64" width="80" height="6" rx="3" fill="#93c5fd" opacity=".35"/><rect x="180" y="34" width="80" height="52" rx="6" fill="#eff6ff"/><rect x="188" y="52" width="8" height="24" rx="2" fill="#3b82f6" opacity=".5"/><rect x="200" y="44" width="8" height="32" rx="2" fill="#3b82f6" opacity=".7"/><rect x="212" y="58" width="8" height="18" rx="2" fill="#3b82f6" opacity=".4"/><rect x="224" y="48" width="8" height="28" rx="2" fill="#3b82f6" opacity=".6"/></svg>
+        <div class="project-body">
+          <p class="project-meta">Healthcare · B2B SaaS</p>
+          <p class="project-title">Patient data dashboard for frontline nurses</p>
+          <p class="project-desc">Designed under 5-second decision constraints. Every element earns its place.</p>
+          <span class="metric up">↑ 61%</span><span class="metric-label">task completion speed</span>
+        </div>
+      </div>
+      <div class="project-card" onclick="openCase('invest')">
+        <svg class="card-illus" viewBox="0 0 300 120" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="120" fill="#fef3c7"/><circle cx="270" cy="110" r="80" fill="#fde68a" opacity=".5"/><polyline points="20,90 60,70 100,75 140,50 180,55 220,30 260,35" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/><circle cx="220" cy="30" r="6" fill="#d97706"/><rect x="30" y="26" width="90" height="36" rx="6" fill="#fff" opacity=".7"/><rect x="40" y="34" width="50" height="6" rx="3" fill="#d97706" opacity=".5"/><rect x="40" y="46" width="30" height="5" rx="2" fill="#fcd34d" opacity=".6"/></svg>
+        <div class="project-body">
+          <p class="project-meta">Fintech · Web & Mobile</p>
+          <p class="project-title">Making investment legible for first-timers</p>
+          <p class="project-desc">Stripped jargon, redesigned onboarding, made "portfolio" feel like a word you're allowed to say.</p>
+          <span class="metric up">↑ 2.4×</span><span class="metric-label">activation rate</span>
+        </div>
+      </div>
+      <div class="project-card" onclick="openCase('edtech')">
+        <svg class="card-illus" viewBox="0 0 300 120" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="120" fill="#ffe4e6"/><circle cx="30" cy="30" r="50" fill="#fecdd3" opacity=".5"/><rect x="60" y="20" width="180" height="80" rx="10" fill="#fff" opacity=".6"/><rect x="75" y="34" width="60" height="8" rx="4" fill="#f43f5e" opacity=".4"/><rect x="75" y="48" width="40" height="6" rx="3" fill="#fda4af" opacity=".5"/><rect x="160" y="34" width="64" height="54" rx="6" fill="#fff0f3"/><rect x="168" y="44" width="10" height="30" rx="2" fill="#f43f5e" opacity=".3"/><rect x="182" y="50" width="10" height="24" rx="2" fill="#f43f5e" opacity=".5"/><rect x="196" y="38" width="10" height="36" rx="2" fill="#f43f5e" opacity=".4"/></svg>
+        <div class="project-body">
+          <p class="project-meta">EdTech · Cross-platform</p>
+          <p class="project-title">Learning app redesign for 400K students</p>
+          <p class="project-desc">Rebuilt information architecture from user mental models. Removed 40% of the nav.</p>
+          <span class="metric up">↑ 44%</span><span class="metric-label">daily active sessions</span>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ═══════ LAB ═══════ -->
+<div class="page" id="page-lab">
+  <div class="inner-page"><div class="inner-content">
+    <button class="back-btn" onclick="showPage('home')">← back to universe</button>
+    <h2 class="section-title">The Lab 🧪</h2>
+    <p class="section-desc">AI experiments. Design initiatives. Things that didn't exist before I built them.</p>
+    <div class="lab-grid">
+      <div class="lab-card" onclick="openCase('sentiment')">
+        <svg class="card-illus" viewBox="0 0 300 110" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="110" fill="#e0f2fe"/><circle cx="260" cy="-10" r="70" fill="#bae6fd" opacity=".5"/><rect x="20" y="16" width="260" height="78" rx="8" fill="#fff" opacity=".55"/><rect x="34" y="28" width="70" height="7" rx="3" fill="#0284c7" opacity=".4"/><rect x="34" y="40" width="50" height="5" rx="2" fill="#7dd3fc" opacity=".5"/><polyline points="40,88 65,72 90,76 115,58 140,62 165,44 190,48 215,32 240,36" fill="none" stroke="#0ea5e9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/><circle cx="165" cy="44" r="5" fill="#0284c7"/><circle cx="240" cy="36" r="4" fill="#0ea5e9" opacity=".7"/></svg>
+        <div class="lab-card-body">
+          <span class="lab-status-dot dot-green"></span>
+          <div class="lab-tags"><span class="tag ai">AI</span><span class="tag">Research</span></div>
+          <p class="lab-title">Sentiment-mapped user journey tool</p>
+          <p class="lab-desc">Built a GPT-powered tool that takes raw user interview transcripts and auto-generates emotional journey maps — cutting synthesis time from 3 days to 3 hours.</p>
+          <div class="lab-chips"><span class="chip">OpenAI API</span><span class="chip">Figma plugin</span><span class="chip">NLP</span></div>
+        </div>
+      </div>
+      <div class="lab-card" onclick="openCase('contrast')">
+        <svg class="card-illus" viewBox="0 0 300 110" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="110" fill="#1a1916"/><circle cx="240" cy="20" r="55" fill="#2d2d2a" opacity=".8"/><rect x="20" y="14" width="130" height="36" rx="6" fill="#2d2d2a"/><rect x="28" y="22" width="16" height="16" rx="3" fill="#4ade80"/><rect x="50" y="26" width="50" height="5" rx="2" fill="#9a9790"/><rect x="50" y="33" width="30" height="4" rx="2" fill="#5a5850"/><rect x="20" y="58" width="130" height="36" rx="6" fill="#2d2d2a"/><rect x="28" y="66" width="16" height="16" rx="3" fill="#ef4444"/><rect x="50" y="70" width="50" height="5" rx="2" fill="#9a9790"/><rect x="50" y="77" width="30" height="4" rx="2" fill="#5a5850"/><rect x="168" y="14" width="112" height="80" rx="8" fill="#2d2d2a"/><rect x="178" y="26" width="60" height="5" rx="2" fill="#4ade80" opacity=".6"/><rect x="178" y="36" width="40" height="4" rx="2" fill="#5a5850"/><rect x="178" y="54" width="60" height="5" rx="2" fill="#ef4444" opacity=".6"/><rect x="178" y="64" width="40" height="4" rx="2" fill="#5a5850"/></svg>
+        <div class="lab-card-body">
+          <span class="lab-status-dot dot-green"></span>
+          <div class="lab-tags"><span class="tag ai">AI</span><span class="tag">Accessibility</span></div>
+          <p class="lab-title">Auto-contrast checker for design tokens</p>
+          <p class="lab-desc">A browser extension that audits any design system's token combinations for WCAG compliance and suggests AI-adjusted alternatives that preserve brand feel.</p>
+          <div class="lab-chips"><span class="chip">Chrome extension</span><span class="chip">WCAG</span></div>
+        </div>
+      </div>
+      <div class="lab-card" onclick="openCase('prototype')">
+        <svg class="card-illus" viewBox="0 0 300 110" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="110" fill="#fef9c3"/><circle cx="30" cy="110" r="60" fill="#fde68a" opacity=".4"/><rect x="20" y="14" width="260" height="82" rx="8" fill="#fff" opacity=".55"/><rect x="34" y="26" width="120" height="7" rx="3" fill="#d97706" opacity=".4"/><rect x="34" y="38" width="80" height="5" rx="2" fill="#fcd34d" opacity=".5"/><rect x="34" y="52" width="100" height="36" rx="6" fill="#fef3c7" opacity=".8"/><rect x="42" y="60" width="50" height="5" rx="2" fill="#d97706" opacity=".3"/><rect x="42" y="70" width="70" height="4" rx="2" fill="#fcd34d" opacity=".4"/><rect x="42" y="78" width="40" height="4" rx="2" fill="#fcd34d" opacity=".3"/><rect x="170" y="52" width="96" height="36" rx="6" fill="#fffbeb" opacity=".9"/><line x1="178" y1="64" x2="218" y2="64" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3 3" opacity=".5"/><line x1="178" y1="74" x2="200" y2="74" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3 3" opacity=".4"/></svg>
+        <div class="lab-card-body">
+          <span class="lab-status-dot dot-amber"></span>
+          <div class="lab-tags"><span class="tag ai">AI</span><span class="tag">Prototyping</span></div>
+          <p class="lab-title">Prompt-to-prototype sketch generator</p>
+          <p class="lab-desc">Feed a user story, get a rough wireframe sketch in 30 seconds. Intentionally low-fi to prevent premature attachment to UI.</p>
+          <div class="lab-chips"><span class="chip">In progress</span><span class="chip">Stable Diffusion</span></div>
+        </div>
+      </div>
+      <div class="lab-card" onclick="openCase('framework')">
+        <svg class="card-illus" viewBox="0 0 300 110" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="110" fill="#ede9fe"/><circle cx="260" cy="100" r="70" fill="#ddd6fe" opacity=".5"/><rect x="20" y="14" width="75" height="82" rx="8" fill="#fff" opacity=".6"/><rect x="28" y="24" width="55" height="6" rx="3" fill="#7c3aed" opacity=".4"/><rect x="28" y="36" width="40" height="4" rx="2" fill="#a78bfa" opacity=".4"/><rect x="28" y="46" width="50" height="4" rx="2" fill="#a78bfa" opacity=".3"/><rect x="28" y="56" width="35" height="4" rx="2" fill="#a78bfa" opacity=".3"/><line x1="95" y1="55" x2="115" y2="55" stroke="#7c3aed" stroke-width="1.5" opacity=".4" marker-end="url(#arr)"/><rect x="115" y="14" width="75" height="82" rx="8" fill="#fff" opacity=".6"/><rect x="123" y="24" width="55" height="6" rx="3" fill="#7c3aed" opacity=".4"/><rect x="123" y="36" width="40" height="4" rx="2" fill="#a78bfa" opacity=".4"/><rect x="123" y="46" width="50" height="4" rx="2" fill="#a78bfa" opacity=".3"/><line x1="190" y1="55" x2="210" y2="55" stroke="#7c3aed" stroke-width="1.5" opacity=".4"/><rect x="210" y="14" width="72" height="82" rx="8" fill="#7c3aed" opacity=".12"/><rect x="218" y="24" width="50" height="6" rx="3" fill="#7c3aed" opacity=".5"/><rect x="218" y="36" width="35" height="4" rx="2" fill="#a78bfa" opacity=".5"/><rect x="218" y="46" width="45" height="4" rx="2" fill="#a78bfa" opacity=".4"/></svg>
+        <div class="lab-card-body">
+          <span class="lab-status-dot dot-green"></span>
+          <div class="lab-tags"><span class="tag">Design ops</span></div>
+          <p class="lab-title">Design review facilitation framework</p>
+          <p class="lab-desc">An internal initiative to standardise how design critiques run — async-first, bias-aware, outcome-oriented. Adopted across 4 product teams.</p>
+          <div class="lab-chips"><span class="chip">Shipped</span><span class="chip">Process design</span></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ═══════ NAPKIN ═══════ -->
+<div class="page" id="page-napkin">
+  <div class="inner-page"><div class="inner-content">
+    <button class="back-btn" onclick="showPage('home')">← back to universe</button>
+    <h2 class="section-title">The Napkin ✏️</h2>
+    <p class="section-desc">Half-baked, possibly genius UX ideas. Unfiltered. Unshipped. Unashamed.</p>
+    <div class="filter-bar">
+      <button class="filter-pill active" data-filter="all" onclick="filterCards(this,'napkin-grid')">All ideas</button>
+      <button class="filter-pill" data-filter="half" onclick="filterCards(this,'napkin-grid')">Half-baked</button>
+      <button class="filter-pill" data-filter="wild" onclick="filterCards(this,'napkin-grid')">Wild</button>
+      <button class="filter-pill" data-filter="rant" onclick="filterCards(this,'napkin-grid')">Rant</button>
+      <button class="filter-pill" data-filter="shipped" onclick="filterCards(this,'napkin-grid')">Shipped eventually</button>
+    </div>
+    <div class="napkin-grid" id="napkin-grid">
+      <div class="napkin-card" data-type="half"><p class="napkin-meta">🕐 Flight MAA-BLR · 2022 · window seat</p><p class="napkin-title">The "slow scroll" loading screen</p><p class="napkin-desc">What if a loading screen wasn't a barrier but a ritual? Apps make you wait anyway. Why not use that 1.8 seconds to make you feel something? A micro-story, a breath animation, one quiet question. Not a spinner. A pause.</p><div class="napkin-footer"><div class="napkin-chips"><span class="tag">Micro-interaction</span><span class="tag">Emotion</span></div><span class="stars">●●●</span></div></div>
+      <div class="napkin-card" data-type="rant"><p class="napkin-meta">☕ 11pm rant · 2023 · third coffee</p><p class="napkin-title">Undo should be a first-class gesture</p><p class="napkin-desc">Every app buries undo in a menu. What if undo lived as a permanent "rewind zone" at the very bottom of every screen — always there, always ready?</p><div class="napkin-footer"><div class="napkin-chips"><span class="tag">Gesture design</span><span class="tag">Error recovery</span></div><span class="stars">●●○</span></div></div>
+      <div class="napkin-card" data-type="half"><p class="napkin-meta">🌙 3am · shower thought</p><p class="napkin-title">Font size by time of day</p><p class="napkin-desc">Reading apps know what time it is. Why not auto-shift font size + contrast after 9pm — without asking? The way a cinema dims before a film starts.</p><div class="napkin-footer"><div class="napkin-chips"><span class="tag">Ambient UX</span><span class="tag">Accessibility</span></div><span class="stars">●●●</span></div></div>
+      <div class="napkin-card" data-type="wild"><p class="napkin-meta">🎨 Design review · 2021 · bored in a meeting</p><p class="napkin-title">Emotional state as input layer</p><p class="napkin-desc">What if apps asked "how are you?" not to be cute — but to actually adapt? A news app that surfaces gentle stories when you're stressed.</p><div class="napkin-footer"><div class="napkin-chips"><span class="tag">Adaptive UI</span><span class="tag">Context</span></div><span class="stars">●●○</span></div></div>
+      <div class="napkin-card" data-type="shipped"><p class="napkin-meta">🚗 Eat cafe · 2022 · no signal</p><p class="napkin-title">Dead zones as "presence zones"</p><p class="napkin-desc">No internet shouldn't mean broken app. It should mean a different mode — offline-first, calm, local. Made this a design principle. It shipped.</p><div class="napkin-footer"><div class="napkin-chips"><span class="tag">Offline-first</span><span class="tag">Resilience</span></div><span class="stars">●●●</span></div></div>
+      <div class="napkin-card" data-type="wild"><p class="napkin-meta">📐 Workshop ideation · 2023</p><p class="napkin-title">The reverse onboarding</p><p class="napkin-desc">What if instead of teaching you the app upfront, it taught you nothing — and surfaced a single tip exactly when you bumped into a feature?</p><div class="napkin-footer"><div class="napkin-chips"><span class="tag">Onboarding</span><span class="tag">Progressive disclosure</span></div><span class="stars">●●○</span></div></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ═══════ STAGE ═══════ -->
+<div class="page" id="page-stage">
+  <div class="inner-page"><div class="inner-content">
+    <button class="back-btn" onclick="showPage('home')">← back to universe</button>
+    <h2 class="section-title">The Stage 🏆</h2>
+    <p class="section-desc">10 years of showing up — events, awards, community, culture. Drag the timeline.</p>
+    <div class="timeline-wrap">
+      <div class="timeline-track" id="timeline">
+        <span class="timeline-dot active"></span><div class="timeline-line"></div><span class="timeline-dot"></span><div class="timeline-line"></div><span class="timeline-dot"></span><div class="timeline-line"></div><span class="timeline-dot"></span><div class="timeline-line"></div><span class="timeline-dot"></span><div class="timeline-line"></div><span class="timeline-dot"></span><div class="timeline-line"></div><span class="timeline-dot"></span><div class="timeline-line"></div><span class="timeline-dot"></span><div class="timeline-line"></div><span class="timeline-dot"></span><div class="timeline-line"></div><span class="timeline-dot"></span>
+      </div>
+      <div class="timeline-years"><span>2015</span><span>2017</span><span>2019</span><span>2021</span><span>2023</span><span>2024</span></div>
+      <p class="timeline-hint">drag to explore · click a year dot to jump</p>
+    </div>
+    <div class="stage-events">
+      <div class="stage-event"><span class="event-icon">🏆</span><div class="event-body"><p class="event-title">Best Design Initiative — Innovation Awards</p><p class="event-desc">Led a company-wide design systems bootcamp — 80 engineers, 3 days, one shared design language.</p><span class="tag">Award</span></div><span class="event-year">2024</span></div>
+      <div class="stage-event"><span class="event-icon">🌐</span><div class="event-body"><p class="event-title">Digital literacy workshops — govt schools</p><p class="event-desc">Teaching 10-year-olds that the internet can be a tool, not just a toy. Reached 6 schools across Chennai.</p><span class="tag">Social impact</span></div><span class="event-year">2024</span></div>
+      <div class="stage-event"><span class="event-icon">📝</span><div class="event-body"><p class="event-title">Published "The Quiet Interface" — design blog</p><p class="event-desc">A series on designing calm, ambient, zero-friction UX. 4,200 readers in month one.</p><span class="tag">Writing</span></div><span class="event-year">2023</span></div>
+      <div class="stage-event"><span class="event-icon">🎤</span><div class="event-body"><p class="event-title">Speaker — UX India Conference</p><p class="event-desc">Talk: "Designing for the next billion users who don't read instructions." Audience of 800+.</p><span class="tag">Talk</span></div><span class="event-year">2022</span></div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-box"><span class="stat-num">3</span><span class="stat-label">Awards</span></div>
+      <div class="stat-box"><span class="stat-num">3</span><span class="stat-label">Talks</span></div>
+      <div class="stat-box"><span class="stat-num">6</span><span class="stat-label">Mentees</span></div>
+      <div class="stat-box"><span class="stat-num">110+</span><span class="stat-label">Volunteer hrs</span></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ═══════ GARDEN ═══════ -->
+<div class="page" id="page-garden">
+  <div class="inner-page"><div class="inner-content">
+    <button class="back-btn" onclick="showPage('home')">← back to universe</button>
+    <h2 class="section-title">The Garden 🌿</h2>
+    <p class="section-desc">The human behind the screen. Things that feed the work without being work.</p>
+    <div class="garden-grid">
+      <div class="garden-card"><span class="garden-icon">📷</span><p class="garden-name">Photography</p><p class="garden-desc">Street photography around Chennai and South India. Framing moments before they disappear.</p></div>
+      <div class="garden-card"><span class="garden-icon">🎨</span><p class="garden-name">Resin art</p><p class="garden-desc">Pouring colour and watching it find its own form. Control meets surrender. Very good metaphor for design.</p></div>
+      <div class="garden-card"><span class="garden-icon">✏️</span><p class="garden-name">Illustration</p><p class="garden-desc">Hand-drawn characters, maps, editorial sketches. The iPad never leaves the bedside table.</p></div>
+      <div class="garden-card"><span class="garden-icon">🌱</span><p class="garden-name">Social involvement</p><p class="garden-desc">Digital literacy workshops in government schools. Teaching 10-year-olds the internet is a tool, not a toy.</p></div>
+      <div class="garden-card"><span class="garden-icon">📚</span><p class="garden-name">Reading</p><p class="garden-desc">Design books, Tamil literature, weird non-fiction. Currently: "How Buildings Learn" by Stewart Brand.</p></div>
+      <div class="garden-card"><span class="garden-icon">🎵</span><p class="garden-name">Music</p><p class="garden-desc">Carnatic classical by training. Ambient electronica by taste. Structure and flow — very design.</p></div>
+    </div>
+    <div class="garden-why"><p class="garden-why-label">Why this section exists</p><p class="garden-why-text">Because the best design I've ever done came from a morning looking at light through a resin piece, or noticing how a street vendor organises his cart. The work feeds the life and the life feeds the work. Separating them would be dishonest.</p></div>
+  </div></div>
+</div>
+
+<!-- ═══════ GALLERY ═══════ -->
+<div class="page" id="page-gallery">
+  <div class="inner-page"><div class="inner-content">
+    <button class="back-btn" onclick="showPage('home')">← back to universe</button>
+    <h2 class="section-title">The Gallery 🖼</h2>
+    <p class="section-desc">Photography. Resin. Illustration. Move slowly — these are made to be felt, not scrolled.</p>
+    <div class="filter-bar">
+      <button class="filter-pill active" data-filter="all" onclick="filterCards(this,'gallery-masonry')">All work</button>
+      <button class="filter-pill" data-filter="photo" onclick="filterCards(this,'gallery-masonry')">Photography</button>
+      <button class="filter-pill" data-filter="resin" onclick="filterCards(this,'gallery-masonry')">Resin art</button>
+      <button class="filter-pill" data-filter="illus" onclick="filterCards(this,'gallery-masonry')">Illustration</button>
+    </div>
+    <div class="masonry" id="gallery-masonry">
+      <div class="gallery-item" data-type="photo"><div class="gallery-thumb" style="background:#dbeafe;">🌅</div><span class="gallery-type-badge">Photo</span><div class="gallery-label">Marina Beach, dawn</div></div>
+      <div class="gallery-item" data-type="resin"><div class="gallery-thumb" style="background:#d8f3dc;">🌿</div><span class="gallery-type-badge">Resin</span><div class="gallery-label">Forest floor series</div></div>
+      <div class="gallery-item" data-type="photo"><div class="gallery-thumb" style="background:#f5f5f4;">🚂</div><span class="gallery-type-badge">Photo</span><div class="gallery-label">Chennai Central, evening</div></div>
+      <div class="gallery-item" data-type="illus"><div class="gallery-thumb" style="background:#fef3c7;">💙</div><span class="gallery-type-badge">Illustration</span><div class="gallery-label">Character study #7</div></div>
+      <div class="gallery-item" data-type="resin"><div class="gallery-thumb" style="background:#ffe4e6;">🪸</div><span class="gallery-type-badge">Resin</span><div class="gallery-label">Coral light study</div></div>
+      <div class="gallery-item" data-type="photo"><div class="gallery-thumb" style="background:#fef9c3;">🕌</div><span class="gallery-type-badge">Photo</span><div class="gallery-label">Old quarter, Madurai</div></div>
+      <div class="gallery-item" data-type="illus"><div class="gallery-thumb" style="background:#ede9fe;">✏️</div><span class="gallery-type-badge">Illustration</span><div class="gallery-label">Maps of imaginary cities</div></div>
+      <div class="gallery-item" data-type="resin"><div class="gallery-thumb" style="background:#e0f2fe;">☁️</div><span class="gallery-type-badge">Resin</span><div class="gallery-label">Sky pour #3</div></div>
+      <div class="gallery-item" data-type="photo"><div class="gallery-thumb" style="background:#fce7f3;">🚲</div><span class="gallery-type-badge">Photo</span><div class="gallery-label">Pondicherry, 6am</div></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ═══════ CASE STUDY DETAIL ═══════ -->
+<div class="page" id="page-casestudy">
+  <div class="cs-wrap" id="cs-wrap">
+    <div class="cs-progress"><div class="cs-progress-fill" id="cs-progress-fill"></div></div>
+    <div class="cs-topnav">
+      <button class="cs-back" id="cs-back-btn">← back</button>
+      <span class="cs-nav-title" id="cs-nav-title">Case study</span>
+      <span class="cs-nav-count" id="cs-nav-count">1 of 4</span>
+    </div>
+
+    <!-- hero -->
+    <div class="cs-hero" id="cs-hero">
+      <svg class="cs-hero-shapes" id="cs-hero-shapes" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"></svg>
+      <p class="cs-eyebrow" id="cs-eyebrow"></p>
+      <h1 class="cs-hero-title" id="cs-hero-title"></h1>
+      <p class="cs-hero-annotation" id="cs-hero-annotation"></p>
+    </div>
+
+    <!-- tldr -->
+    <div class="cs-tldr">
+      <div class="cs-tldr-cell"><p class="cs-tldr-label">My role</p><p class="cs-tldr-value" id="cs-role"></p></div>
+      <div class="cs-tldr-cell"><p class="cs-tldr-label">Duration</p><p class="cs-tldr-value" id="cs-duration"></p></div>
+      <div class="cs-tldr-cell"><p class="cs-tldr-label">Outcome</p><p class="cs-tldr-value" id="cs-outcome-tldr"></p></div>
+    </div>
+
+    <!-- body -->
+    <div class="cs-body">
+      <div class="cs-sidebar">
+        <div class="cs-tl-step" data-step="0"><div class="cs-tl-dot active"></div><span class="cs-tl-label active">Problem</span></div>
+        <div class="cs-tl-step" data-step="1"><div class="cs-tl-dot"></div><span class="cs-tl-label">Research</span></div>
+        <div class="cs-tl-step" data-step="2"><div class="cs-tl-dot"></div><span class="cs-tl-label">Thinking</span></div>
+        <div class="cs-tl-step" data-step="3"><div class="cs-tl-dot"></div><span class="cs-tl-label">Hi-Fi screens</span></div>
+        <div class="cs-tl-step" data-step="4"><div class="cs-tl-dot"></div><span class="cs-tl-label">Outcome</span></div>
+      </div>
+      <div class="cs-content" id="cs-content"></div>
+    </div>
+
+    <!-- next -->
+    <div class="cs-next" id="cs-next-btn">
+      <div><p class="cs-next-label">Next project</p><p class="cs-next-title" id="cs-next-title"></p></div>
+      <span class="cs-next-arrow">→</span>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════
+// CASE STUDY DATA  (no backticks in strings — all single-quoted)
+// ═══════════════════════════════════════
+var cases = {
+  sentiment: {
+    section:'lab', index:0,
+    accentBg:'#e0f2fe', accentColor:'#0284c7', accentDark:'#0369a1',
+    eyebrow:'AI · Research · 2024',
+    navTitle:'Sentiment-mapped journey tool',
+    heroTitle:'3 days of synthesis was killing us. We built something that does it in 3 hours.',
+    annotation:'"why are we manually coding 400 interview lines?"',
+    role:'Solo — design + build', duration:'6 weeks', outcomeTldr:'↓ 83% synthesis time',
+    nextKey:'contrast', nextTitle:'Auto-contrast checker →',
+    shapeSvg:'<circle cx="320" cy="60" r="120" fill="#bae6fd" opacity=".3"/><circle cx="100" cy="250" r="80" fill="#7dd3fc" opacity=".2"/><circle cx="350" cy="220" r="60" fill="#0284c7" opacity=".1"/>',
+    sections:[
+      {id:'problem', label:'The problem',
+       body:'After every round of user research, our team spent 3 full days manually reading transcripts, highlighting quotes, and grouping themes in Miro. By the time synthesis was done, the team had forgotten what the users actually sounded like. We were just moving sticky notes.',
+       quote:'By day 3 of synthesis I could not remember what any of the users actually sounded like. We were just moving sticky notes.',
+       quoteAttr:'me, after our 4th research round in 6 months',
+       chips:['3 days synthesis per round','4 researchers burnt out','Emotional context lost completely']},
+      {id:'research', label:'What I researched',
+       body:'I mapped our current synthesis workflow end-to-end. The bottleneck was not the reading — it was the tagging and clustering. Researchers were spending 40% of their time arguing about whether something was confusion or frustration. The nuance was getting lost in categorisation debates.',
+       chips:['Workflow audit','5 researcher interviews','Benchmark: how teams at Spotify do synthesis']},
+      {id:'thinking', label:'What I tried and rejected',
+       body:'First instinct: build a Miro plugin that auto-clusters quotes. Rejected — Miro API too limited. Second idea: use ChatGPT to summarise transcripts. Rejected — summaries strip out the actual user voice, which is the entire point of qualitative research.',
+       rejectedChips:['Miro auto-cluster plugin','Raw GPT transcript summary','Figma analysis plugin','Notion database template'],
+       chosenChips:['GPT-4 for emotion tagging','Custom Figma plugin for map output','Colour-coded by emotion intensity']},
+      {id:'hifi', label:'The hi-fi screens'},
+      {id:'outcome', label:'Outcome and reflection',
+       body:'The tool now runs after every research session. Synthesis time dropped from 3 days to 3 hours. We run 4x more research rounds per quarter. The emotional thread stays intact because the AI tags it before anyone starts arguing about categories.',
+       metrics:[{num:'3h',label:'synthesis (was 3 days)'},{num:'4x',label:'research rounds/quarter'},{num:'92%',label:'team satisfaction'}],
+       reflection:'The insight I keep coming back to: we were solving the wrong problem. The team did not need better clustering tools — they needed to stop making taxonomy decisions under cognitive load. Separating the "what did they say" from the "what does it mean" was the design move.'}
+    ],
+    hifi: 'sentiment'
+  },
+  contrast: {
+    section:'lab', index:1,
+    accentBg:'#1a1916', accentColor:'#4ade80', accentDark:'#22c55e',
+    eyebrow:'AI · Accessibility · 2023',
+    navTitle:'Auto-contrast checker',
+    heroTitle:'Every design system has token combinations that nobody checked. This finds them all.',
+    annotation:'"there are 2,400 possible combinations in our token library"',
+    role:'Solo — design + build', duration:'4 weeks', outcomeTldr:'100% token coverage',
+    nextKey:'prototype', nextTitle:'Prompt-to-prototype generator →',
+    shapeSvg:'<circle cx="350" cy="50" r="100" fill="#4ade80" opacity=".08"/><circle cx="80" cy="280" r="120" fill="#22c55e" opacity=".06"/>',
+    sections:[
+      {id:'problem', label:'The problem',
+       body:'Our design system had 80 colour tokens. That is 6,400 possible foreground-background combinations. Nobody had checked more than 10% of them for WCAG compliance. Every sprint, a new accessibility violation was flagged in QA — always something that could have been caught at the token level.',
+       quote:'We are building accessible components on top of inaccessible tokens. It is like fixing cracks in the walls but ignoring the foundation.',
+       quoteAttr:'accessibility audit partner, Q2 2023',
+       chips:['80 color tokens','6,400+ combinations unchecked','Accessibility violations in every sprint']},
+      {id:'research', label:'How I scoped it',
+       body:'I audited 3 months of accessibility bug reports. 71% traced back to token-level contrast failures — not component logic. The fix was catching bad token pairings before they ever reached a component.',
+       chips:['3 months of bug reports','WCAG AA and AAA standards','Token-pairing frequency analysis']},
+      {id:'thinking', label:'Design decisions',
+       body:'The key insight: just flagging failures is not enough — a11y tools do that already. The value is in AI-suggested alternatives that preserve brand intent. If your primary blue fails on white, the tool does not just say fail. It says try this shade — same hue, passes AA, delta-E 4.2 from original.',
+       rejectedChips:['Manual token audit spreadsheet','Existing a11y plugins (too generic)','Waiting for QA to catch it'],
+       chosenChips:['Chrome extension (zero workflow friction)','AI-suggested brand-preserving alternatives','Live preview before applying']},
+      {id:'hifi', label:'The hi-fi screens'},
+      {id:'outcome', label:'Outcome and reflection',
+       body:'First week after launch: 340 token pairs scanned, 67 failures found, 58 fixed with AI suggestions. Zero new accessibility bugs in the following sprint — the first clean sprint in 14 months.',
+       metrics:[{num:'340',label:'pairs scanned day one'},{num:'67',label:'failures caught'},{num:'0',label:'a11y bugs next sprint'}],
+       reflection:'The thing I would do differently: involve the accessibility team in defining brand-preserving earlier. My definition of colour closeness did not always match what the brand team felt was close enough. The algorithm was right, the collaboration process needed work.'}
+    ],
+    hifi:'contrast'
+  },
+  checkout: {
+    section:'workshop', index:0,
+    accentBg:'#d8f3dc', accentColor:'#2d6a4f', accentDark:'#1b4332',
+    eyebrow:'E-Commerce · Mobile · 2023',
+    navTitle:'Checkout flow redesign',
+    heroTitle:'12 million users were abandoning checkout. The problem was not the cart — it was trust.',
+    annotation:'"users do not distrust the product, they distrust the moment"',
+    role:'Lead UX designer', duration:'12 weeks', outcomeTldr:'↓ 38% drop-off rate',
+    nextKey:'dashboard', nextTitle:'Patient dashboard →',
+    shapeSvg:'<circle cx="320" cy="80" r="130" fill="#95d5b2" opacity=".3"/><circle cx="60" cy="260" r="90" fill="#52b788" opacity=".2"/>',
+    sections:[
+      {id:'problem', label:'The problem',
+       body:'38% of users who reached the payment screen abandoned. Heatmaps showed hesitation at the billing address step and panic around the CVV field. Most checkout redesigns fix flow steps. We suspected the real problem was moment-level trust collapse.',
+       quote:'I always feel like something is about to go wrong right before I click pay.',
+       quoteAttr:'user interview, session 7 of 24',
+       chips:['38% payment screen abandonment','CVV field caused 60% of rage clicks','Billing address caused 45% of re-reads']},
+      {id:'research', label:'Research approach',
+       body:'24 contextual interviews. 3 weeks. We watched people checkout in their actual environment — on the sofa, on the train, in a queue. The insight: most anxiety was not about the fields themselves. It was about feeling exposed while doing something that feels vulnerable.',
+       chips:['24 contextual interviews','Screen recording + think-aloud','Cognitive load mapping per step']},
+      {id:'thinking', label:'Design decisions',
+       body:'We stopped redesigning the form and started redesigning the emotional state of the user. One step at a time. Generous white space. No red error states. CVV explained inline with zero judgment. Payment logos shown early to build trust before asking for the card.',
+       rejectedChips:['One-page checkout (more overwhelming)','Guest checkout only (removed personalisation)','Auto-fill everything (privacy concern)'],
+       chosenChips:['Step-by-step with progress','Calm error handling','Contextual trust signals','Payment logo trust strip up front']},
+      {id:'hifi', label:'The hi-fi screens'},
+      {id:'outcome', label:'Outcome and reflection',
+       body:'Drop-off rate fell from 38% to 23.6% — a 38% relative reduction — in 6 weeks post-launch. The metric I am proudest of: support tickets about payment confusion dropped 71%.',
+       metrics:[{num:'38%',label:'drop-off reduction'},{num:'71%',label:'fewer support tickets'},{num:'18%',label:'repeat purchase rate up'}],
+       reflection:'I learned that emotional design at the transactional layer is wildly underinvested. Almost nobody is designing for the moment of vulnerability right before someone trusts you with their card number.'}
+    ],
+    hifi:'checkout'
+  },
+  dashboard: {
+    section:'workshop', index:1,
+    accentBg:'#dbeafe', accentColor:'#1e3a5f', accentDark:'#1e40af',
+    eyebrow:'Healthcare · B2B SaaS · 2022',
+    navTitle:'Patient data dashboard',
+    heroTitle:'A nurse makes a clinical decision every 5 seconds. Every pixel is accountable.',
+    annotation:'"if the UI causes a 3-second delay, that is a clinical risk"',
+    role:'Lead UX + research', duration:'16 weeks', outcomeTldr:'↑ 61% task speed',
+    nextKey:'checkout', nextTitle:'Checkout redesign →',
+    shapeSvg:'<circle cx="350" cy="60" r="110" fill="#bfdbfe" opacity=".35"/><circle cx="50" cy="240" r="100" fill="#93c5fd" opacity=".2"/>',
+    sections:[
+      {id:'problem', label:'The problem',
+       body:'Frontline nurses were using a dashboard designed by engineers, not for emergencies. 14 columns. 3 scroll levels to reach critical alerts. The most important information — patient name, room, active alerts — was buried under tabs. In a ward environment, 3 extra seconds is a clinical risk.',
+       quote:'I once missed an allergy alert because it was two tabs away and another patient was calling.',
+       quoteAttr:'ICU nurse, 8 years experience, Chennai hospital',
+       chips:['Avg 14 clicks to reach critical info','3 scroll levels for patient alerts','67% of nurses had workaround habits']},
+      {id:'research', label:'Field research',
+       body:'We spent 40 hours shadowing nurses across 3 wards. Not interviews — observation. The insight that changed everything: nurses do not read dashboards like users read apps. They scan in under 1 second, pattern-match, and move. The UI needed to be designed for peripheral vision, not central gaze.',
+       chips:['40hrs ward observation','Eye-tracking study (8 nurses)','Cognitive load testing at shift-change']},
+      {id:'thinking', label:'Design decisions',
+       body:'We applied the principle of decision-first hierarchy. Every element was scored by how often it drives a clinical decision within 10 minutes. Only the top 4 metrics appear in the primary view. Red and yellow were reserved only for genuine alerts, never for decoration.',
+       rejectedChips:['Information-dense overview (cognitive overload)','Dark mode as default (ward lighting varied)','Auto-refresh under 30s (caused disorientation)'],
+       chosenChips:['Decision-first information hierarchy','Peripheral-vision colour coding','Large touch targets (gloves-safe)','30s smart refresh with visual indicator']},
+      {id:'hifi', label:'The hi-fi screens'},
+      {id:'outcome', label:'Outcome and reflection',
+       body:'Task completion speed improved 61%. Critical alert response time dropped from 4.2s to 1.8s. Three months after launch, zero near-miss incidents attributable to UI delays — down from 2 per quarter.',
+       metrics:[{num:'61%',label:'faster task completion'},{num:'57%',label:'faster alert response'},{num:'0',label:'UI-attributable near-misses'}],
+       reflection:'This project taught me that designing for extreme users — people under stress, time pressure, high stakes — produces better design for everyone. Constraint is a design tool.'}
+    ],
+    hifi:'dashboard'
+  },
+  invest:{
+    section:'workshop', index:2,
+    accentBg:'#fef3c7', accentColor:'#92400e', accentDark:'#78350f',
+    eyebrow:'Fintech · Web & Mobile · 2022',
+    navTitle:'Investment app for first-timers',
+    heroTitle:'Making investment legible for people who were never taught how money grows.',
+    annotation:'"portfolio should not be a word that scares you"',
+    role:'Lead UX designer', duration:'10 weeks', outcomeTldr:'2.4x activation rate',
+    nextKey:'edtech', nextTitle:'Learning app redesign →',
+    shapeSvg:'<circle cx="270" cy="110" r="80" fill="#fde68a" opacity=".5"/><polyline points="20,90 60,70 100,75 140,50 180,55 220,30 260,35" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>',
+    sections:[
+      {id:'problem', label:'The problem',
+       body:'First-time investors were dropping off at the portfolio setup step. The language assumed knowledge they did not have. Words like NAV, SIP, and XIRR appeared with no context. The onboarding felt like a compliance form, not a product you would trust with your money.',
+       quote:'I opened the app three times and closed it each time because I did not know what they were asking me.',
+       quoteAttr:'first-time investor, user interview',
+       chips:['64% drop-off at portfolio setup','Jargon-heavy onboarding','No progressive learning layer']},
+      {id:'research', label:'Research approach',
+       body:'18 interviews with first-time investors aged 22 to 35. Key finding: they were not afraid of investing — they were afraid of looking stupid. Every jargon term felt like a test they had not studied for.',
+       chips:['18 first-timer interviews','Competitor onboarding audit','Mental model mapping']},
+      {id:'thinking', label:'Design decisions',
+       body:'We replaced every jargon term with plain-language tooltips that appeared inline. SIP became "a fixed amount every month — like a gym subscription for your money." We also added a 3-question quiz at entry to personalise the experience without asking for data.',
+       rejectedChips:['Glossary page (nobody reads it)','Tooltips on hover only (mobile users miss them)','Video explainers (too slow)'],
+       chosenChips:['Inline plain-language substitutions','Contextual tooltips always visible','Personalisation quiz at entry','Progress-first dashboard']},
+      {id:'hifi', label:'The hi-fi screens'},
+      {id:'outcome', label:'Outcome and reflection',
+       body:'Activation rate (completing first investment) went up 2.4x. Portfolio setup completion increased from 36% to 81%. Average session time increased — people were reading more, not less.',
+       metrics:[{num:'2.4x',label:'activation rate'},{num:'81%',label:'setup completion (was 36%)'},{num:'+40%',label:'avg session time'}],
+       reflection:'The biggest lesson: clarity is a product feature, not a design detail. Every minute a user spends confused is a minute they are not trusting you. Trust and clarity are the same thing at different distances.'}
+    ],
+    hifi:'invest'
+  },
+  edtech:{
+    section:'workshop', index:3,
+    accentBg:'#ffe4e6', accentColor:'#9f1239', accentDark:'#881337',
+    eyebrow:'EdTech · Cross-platform · 2021',
+    navTitle:'Learning app redesign',
+    heroTitle:'400,000 students were navigating a learning app built for the teacher, not the learner.',
+    annotation:'"the student should never have to think about where to go next"',
+    role:'Lead UX + IA', duration:'14 weeks', outcomeTldr:'44% more daily sessions',
+    nextKey:'sentiment', nextTitle:'Sentiment journey tool →',
+    shapeSvg:'<circle cx="30" cy="30" r="50" fill="#fecdd3" opacity=".5"/>',
+    sections:[
+      {id:'problem', label:'The problem',
+       body:'The information architecture of the app was built around the teacher dashboard, not the student journey. Students had to navigate 4 levels deep to find their homework. 40% of nav items were never used. Engagement was dropping every semester.',
+       quote:'I spend half my time trying to find my assignment and then I have no time to actually do it.',
+       quoteAttr:'grade 9 student, Bangalore',
+       chips:['4 levels deep to reach homework','40% of nav items unused','Engagement dropping every semester']},
+      {id:'research', label:'Research approach',
+       body:'Card sorting with 60 students aged 12 to 17. Tree testing with 120 students. The reveal: students organised content by urgency (due today, due soon, done), not by subject — which was how the existing IA was built.',
+       chips:['Card sorting with 60 students','Tree testing with 120 students','Cognitive walkthrough with 8 teachers']},
+      {id:'thinking', label:'Design decisions',
+       body:'We rebuilt the IA around urgency, not subject. The new home screen showed: due today, recently added, and pick up where you left off. Three clear states. We removed 40% of navigation items and promoted the 3 actions used 80% of the time to the bottom bar.',
+       rejectedChips:['Subject-first navigation (how teachers think, not students)','Gamification layer (distracting)','AI-recommended content (not enough data yet)'],
+       chosenChips:['Urgency-first information architecture','3-state home screen','Persistent bottom bar with top 3 actions','Progress visualisation per subject']},
+      {id:'hifi', label:'The hi-fi screens'},
+      {id:'outcome', label:'Outcome and reflection',
+       body:'Daily active sessions went up 44%. Homework completion rate went up 31%. Teacher satisfaction — which we did not optimise for — also improved because students were better prepared.',
+       metrics:[{num:'44%',label:'more daily sessions'},{num:'31%',label:'homework completion up'},{num:'40%',label:'nav reduced'}],
+       reflection:'IA work is invisible when it is done right. The best compliment we received: a student said "the app feels easier." They could not explain why. That is the goal.'}
+    ],
+    hifi:'edtech'
+  }
+};
+
+// ── HI-FI SCREEN RENDERERS (string concat only, no nested backticks) ──
+function renderHifi(caseKey, color) {
+  if(caseKey==='sentiment') return renderSentimentScreens();
+  if(caseKey==='contrast') return renderContrastScreens();
+  if(caseKey==='checkout') return renderCheckoutScreens();
+  if(caseKey==='dashboard') return renderDashboardScreens();
+  if(caseKey==='invest') return renderInvestScreens();
+  if(caseKey==='edtech') return renderEdtechScreens();
+  return '';
+}
+
+function renderSentimentScreens() {
+  var phases = ['Discover','Browse','Add to cart','Checkout','Post-purchase'];
+  var cols = ['#0ea5e9','#06b6d4','#f59e0b','#ef4444','#22c55e'];
+  var phaseBars = '';
+  for(var i=0;i<phases.length;i++){
+    var rr = i===0?'4px 0 0 4px':i===4?'0 4px 4px 0':'0';
+    phaseBars += '<div style="flex:1;text-align:center;padding:6px 2px;background:'+cols[i]+';font-size:7px;color:#fff;font-weight:600;border-radius:'+rr+';">'+phases[i]+'</div>';
+  }
+  var heights = [65,72,55,20,35,45,30,15,18,35,60,70,65,72,80];
+  var sentBars = '';
+  for(var j=0;j<heights.length;j++){
+    var sc = heights[j]>60?'#22c55e':heights[j]>40?'#f59e0b':'#ef4444';
+    sentBars += '<div style="flex:1;height:'+heights[j]+'%;background:'+sc+';border-radius:2px 2px 0 0;opacity:.85;"></div>';
+  }
+  return '<div class="hifi-section">'
+    +'<p class="hifi-label">Hi-fidelity screens — sentiment journey tool</p>'
+    +'<div style="background:#f0f9ff;border-radius:12px;padding:20px;border:1px solid #e0f2fe;margin-bottom:16px;">'
+    +'<p style="font-size:11px;color:#0369a1;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;">Screen 1 — Transcript input</p>'
+    +'<div style="background:#fff;border-radius:10px;border:1px solid #e0f2fe;overflow:hidden;">'
+    +'<div style="background:#0ea5e9;height:40px;display:flex;align-items:center;padding:0 16px;">'
+    +'<span style="font-size:11px;font-weight:600;color:#fff;">JourneyMapper AI</span>'
+    +'<div style="margin-left:auto;display:flex;gap:8px;"><div style="width:28px;height:22px;background:rgba(255,255,255,.2);border-radius:4px;display:flex;align-items:center;justify-content:center;"><span style="font-size:8px;color:#fff;">New</span></div></div></div>'
+    +'<div style="padding:16px;">'
+    +'<p style="font-size:10px;color:#64748b;margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em;">Paste interview transcript</p>'
+    +'<div style="border:1.5px solid #bae6fd;border-radius:8px;padding:12px;min-height:80px;font-size:11px;color:#334155;line-height:1.6;background:#f8fafc;opacity:.7;">'
+    +'"Interviewer: Can you walk me through the last time you tried to reorder something?<br>User: I went to the app and could not find my previous orders. I looked for like two minutes..."</div>'
+    +'<div style="display:flex;gap:8px;margin-top:10px;">'
+    +'<div style="flex:1;height:32px;background:#f1f5f9;border-radius:6px;border:1px solid #e2e8f0;display:flex;align-items:center;padding:0 10px;"><span style="font-size:9px;color:#94a3b8;">Session label (optional)</span></div>'
+    +'<div style="height:32px;padding:0 16px;background:#0ea5e9;border-radius:6px;display:flex;align-items:center;"><span style="font-size:10px;font-weight:600;color:#fff;">Analyse</span></div></div></div></div></div>'
+    +'<div style="background:#f0f9ff;border-radius:12px;padding:20px;border:1px solid #e0f2fe;">'
+    +'<p style="font-size:11px;color:#0369a1;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;">Screen 2 — Emotional journey map output</p>'
+    +'<div style="background:#1e293b;border-radius:10px;padding:16px;overflow:hidden;">'
+    +'<div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">'
+    +'<div style="width:8px;height:8px;border-radius:50%;background:#ef4444;"></div>'
+    +'<div style="width:8px;height:8px;border-radius:50%;background:#f59e0b;"></div>'
+    +'<div style="width:8px;height:8px;border-radius:50%;background:#22c55e;"></div>'
+    +'<span style="font-size:9px;color:#64748b;margin-left:8px;">JourneyMapper — Figma Plugin</span></div>'
+    +'<div style="display:flex;gap:0;margin-bottom:8px;">'+phaseBars+'</div>'
+    +'<div style="display:flex;gap:2px;align-items:flex-end;height:60px;margin-bottom:8px;">'+sentBars+'</div>'
+    +'<div style="border-top:1px solid rgba(255,255,255,.1);padding-top:8px;display:flex;gap:16px;">'
+    +'<div style="display:flex;align-items:center;gap:4px;"><div style="width:8px;height:8px;border-radius:2px;background:#22c55e;"></div><span style="font-size:8px;color:#94a3b8;">Positive</span></div>'
+    +'<div style="display:flex;align-items:center;gap:4px;"><div style="width:8px;height:8px;border-radius:2px;background:#f59e0b;"></div><span style="font-size:8px;color:#94a3b8;">Neutral</span></div>'
+    +'<div style="display:flex;align-items:center;gap:4px;"><div style="width:8px;height:8px;border-radius:2px;background:#ef4444;"></div><span style="font-size:8px;color:#94a3b8;">Friction</span></div></div>'
+    +'<div style="margin-top:10px;background:rgba(255,255,255,.05);border-radius:6px;padding:8px 10px;">'
+    +'<p style="font-size:8px;color:#94a3b8;margin-bottom:4px;">AI-detected insight</p>'
+    +'<p style="font-size:9px;color:#e2e8f0;line-height:1.5;">Peak frustration occurs at checkout step 2 across 5 of 6 participants. Primary trigger: unexpected address validation.</p>'
+    +'</div></div></div></div>';
+}
+
+function renderContrastScreens() {
+  var tokens = [
+    {fg:'#2563eb',bg:'#f8fafc',name:'primary.500 on neutral.50',ratio:'3.2:1',pass:false},
+    {fg:'#1d4ed8',bg:'#f8fafc',name:'primary.700 on neutral.50',ratio:'5.8:1',pass:true},
+    {fg:'#059669',bg:'#ecfdf5',name:'success.600 on success.50',ratio:'4.6:1',pass:true}
+  ];
+  var tokenRows = '';
+  for(var i=0;i<tokens.length;i++){
+    var t = tokens[i];
+    var rowBg = t.pass?'rgba(74,222,128,.08)':'rgba(239,68,68,.08)';
+    var rowBorder = t.pass?'rgba(74,222,128,.2)':'rgba(239,68,68,.2)';
+    var badgeStyle = t.pass?'color:#4ade80;background:rgba(74,222,128,.12);':'color:#f87171;background:rgba(239,68,68,.12);';
+    tokenRows += '<div style="display:flex;align-items:center;gap:10px;background:'+rowBg+';border-radius:6px;padding:8px 10px;margin-bottom:6px;border:1px solid '+rowBorder+';">'
+      +'<div style="width:28px;height:28px;border-radius:4px;background:'+t.fg+';flex-shrink:0;display:flex;align-items:center;justify-content:center;"><span style="font-size:10px;color:'+t.bg+';font-weight:700;">Aa</span></div>'
+      +'<div style="flex:1;"><p style="font-size:9px;color:#d1d5db;margin-bottom:2px;">'+t.name+'</p><p style="font-size:8px;color:#6b7280;">'+t.ratio+' contrast ratio</p></div>'
+      +'<span style="font-size:8px;padding:2px 7px;border-radius:8px;font-weight:600;'+badgeStyle+'">'+(t.pass?'PASS':'FAIL')+'</span></div>';
+  }
+  return '<div class="hifi-section">'
+    +'<p class="hifi-label">Hi-fidelity screens — contrast checker extension</p>'
+    +'<div style="background:#111827;border-radius:12px;padding:20px;border:1px solid #374151;margin-bottom:16px;">'
+    +'<p style="font-size:11px;color:#4ade80;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;">Screen 1 — Token audit dashboard</p>'
+    +'<div style="background:#1f2937;border-radius:10px;overflow:hidden;">'
+    +'<div style="background:#111827;height:36px;display:flex;align-items:center;padding:0 14px;gap:8px;border-bottom:1px solid #374151;">'
+    +'<span style="width:8px;height:8px;border-radius:50%;background:#ef4444;display:inline-block;"></span>'
+    +'<span style="width:8px;height:8px;border-radius:50%;background:#f59e0b;display:inline-block;"></span>'
+    +'<span style="width:8px;height:8px;border-radius:50%;background:#22c55e;display:inline-block;"></span>'
+    +'<span style="font-size:9px;color:#6b7280;margin-left:6px;">TokenScan — Design System Auditor</span>'
+    +'<span style="margin-left:auto;font-size:8px;background:#4ade80;color:#052e16;padding:2px 8px;border-radius:10px;font-weight:600;">340 scanned</span></div>'
+    +'<div style="padding:14px;">'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px;">'
+    +'<div style="background:#052e16;border-radius:6px;padding:10px;text-align:center;"><span style="font-size:18px;font-weight:600;color:#4ade80;display:block;">273</span><span style="font-size:8px;color:#86efac;">Passed AA</span></div>'
+    +'<div style="background:#7f1d1d;border-radius:6px;padding:10px;text-align:center;"><span style="font-size:18px;font-weight:600;color:#f87171;display:block;">67</span><span style="font-size:8px;color:#fca5a5;">Failed</span></div>'
+    +'<div style="background:#1c1917;border-radius:6px;padding:10px;text-align:center;"><span style="font-size:18px;font-weight:600;color:#a3a3a3;display:block;">58</span><span style="font-size:8px;color:#a3a3a3;">AI fixed</span></div></div>'
+    +tokenRows+'</div></div></div>'
+    +'<div style="background:#111827;border-radius:12px;padding:20px;border:1px solid #374151;">'
+    +'<p style="font-size:11px;color:#4ade80;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;">Screen 2 — AI fix suggestion</p>'
+    +'<div style="background:#1f2937;border-radius:10px;padding:14px;">'
+    +'<p style="font-size:9px;color:#6b7280;margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em;">Failed token — primary.500 on neutral.50</p>'
+    +'<div style="display:flex;gap:10px;margin-bottom:12px;">'
+    +'<div style="flex:1;background:#1e3a5f;border-radius:8px;padding:10px;text-align:center;border:2px solid #ef4444;">'
+    +'<p style="font-size:8px;color:#6b7280;margin-bottom:6px;">Current (fails)</p>'
+    +'<div style="background:#f8fafc;border-radius:4px;padding:8px;"><span style="font-size:12px;color:#2563eb;font-weight:600;">Aa</span></div>'
+    +'<p style="font-size:9px;color:#f87171;margin-top:4px;">3.2:1 — FAIL</p></div>'
+    +'<div style="display:flex;align-items:center;color:#4b5563;font-size:16px;">&#8594;</div>'
+    +'<div style="flex:1;background:#052e16;border-radius:8px;padding:10px;text-align:center;border:2px solid #4ade80;">'
+    +'<p style="font-size:8px;color:#6b7280;margin-bottom:6px;">AI suggestion (passes)</p>'
+    +'<div style="background:#f8fafc;border-radius:4px;padding:8px;"><span style="font-size:12px;color:#1a56a8;font-weight:600;">Aa</span></div>'
+    +'<p style="font-size:9px;color:#4ade80;margin-top:4px;">5.9:1 — AA &#10003;</p></div></div>'
+    +'<div style="background:rgba(74,222,128,.08);border-radius:6px;padding:10px;border:1px solid rgba(74,222,128,.2);">'
+    +'<p style="font-size:8px;color:#86efac;margin-bottom:3px;">Why this suggestion?</p>'
+    +'<p style="font-size:9px;color:#d1d5db;line-height:1.5;">Same hue family. Delta-E: 4.2 (perceptually very similar). Passes WCAG AA. Brand team rated it 8/10 for brand alignment.</p>'
+    +'<div style="display:flex;gap:6px;margin-top:8px;">'
+    +'<div style="flex:1;height:28px;background:rgba(255,255,255,.05);border-radius:4px;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;"><span style="font-size:8px;color:#9ca3af;">Dismiss</span></div>'
+    +'<div style="flex:2;height:28px;background:#4ade80;border-radius:4px;display:flex;align-items:center;justify-content:center;"><span style="font-size:9px;color:#052e16;font-weight:600;">Apply to token</span></div></div>'
+    +'</div></div></div></div>';
+}
+
+function renderCheckoutScreens() {
+  var screens = [
+    {title:'Before — cluttered, anxious',bad:true,
+     html:'<div style="background:#ef4444;height:28px;display:flex;align-items:center;padding:0 12px;"><span style="font-size:9px;color:#fff;font-weight:600;">ShopApp</span></div>'
+       +'<div style="padding:10px;"><p style="font-size:8px;color:#374151;margin-bottom:8px;font-weight:600;">Your Cart (3 items)</p>'
+       +'<div style="padding:5px 0;border-bottom:1px solid #f3f4f6;font-size:7px;color:#374151;display:flex;justify-content:space-between;"><span>Wireless Headphones</span><span>4,299</span></div>'
+       +'<div style="padding:5px 0;border-bottom:1px solid #f3f4f6;font-size:7px;color:#374151;display:flex;justify-content:space-between;"><span>Phone Case</span><span>499</span></div>'
+       +'<div style="padding:5px 0;border-bottom:1px solid #f3f4f6;font-size:7px;color:#374151;display:flex;justify-content:space-between;"><span>Charger</span><span>899</span></div>'
+       +'<div style="margin-top:8px;padding:6px;background:#fee2e2;border-radius:4px;border:1px solid #fca5a5;"><p style="font-size:7px;color:#dc2626;">Warning — Enter all required fields</p></div>'
+       +'<div style="margin-top:8px;background:#2563eb;border-radius:4px;padding:7px;text-align:center;"><span style="font-size:8px;color:#fff;font-weight:600;">Proceed to payment</span></div></div>'},
+    {title:'After — trust-first, calm',bad:false,
+     html:'<div style="background:#2d6a4f;height:28px;display:flex;align-items:center;padding:0 12px;"><span style="font-size:9px;color:#fff;font-weight:600;">Cart (3)</span><span style="margin-left:auto;font-size:8px;color:rgba(255,255,255,.7);">Step 1 of 3</span></div>'
+       +'<div style="padding:10px;">'
+       +'<div style="display:flex;justify-content:space-between;margin-bottom:8px;">'
+       +'<div style="display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="width:20px;height:20px;border-radius:50%;background:#2d6a4f;display:flex;align-items:center;justify-content:center;"><span style="font-size:8px;color:#fff;font-weight:600;">1</span></div><span style="font-size:7px;color:#1a1916;">Cart</span></div>'
+       +'<div style="display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="width:20px;height:20px;border-radius:50%;background:#d1fae5;display:flex;align-items:center;justify-content:center;"><span style="font-size:8px;color:#2d6a4f;font-weight:600;">2</span></div><span style="font-size:7px;color:#9a9790;">Delivery</span></div>'
+       +'<div style="display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="width:20px;height:20px;border-radius:50%;background:#d1fae5;display:flex;align-items:center;justify-content:center;"><span style="font-size:8px;color:#2d6a4f;font-weight:600;">3</span></div><span style="font-size:7px;color:#9a9790;">Payment</span></div></div>'
+       +'<div style="padding:5px 0;border-bottom:1px solid #f0fdf4;font-size:7px;color:#374151;display:flex;justify-content:space-between;"><span>Wireless Headphones</span><span>4,299</span></div>'
+       +'<div style="padding:5px 0;border-bottom:1px solid #f0fdf4;font-size:7px;color:#374151;display:flex;justify-content:space-between;"><span>Phone Case</span><span>499</span></div>'
+       +'<div style="margin-top:8px;background:#f0fdf4;border-radius:6px;padding:8px;border:1px solid #bbf7d0;"><p style="font-size:7px;color:#166534;margin-bottom:3px;">Secured by 256-bit encryption</p><div style="display:flex;gap:4px;"><span style="font-size:6px;padding:2px 5px;border:1px solid #bbf7d0;border-radius:3px;color:#166534;">Visa</span><span style="font-size:6px;padding:2px 5px;border:1px solid #bbf7d0;border-radius:3px;color:#166534;">UPI</span><span style="font-size:6px;padding:2px 5px;border:1px solid #bbf7d0;border-radius:3px;color:#166534;">PayPal</span></div></div>'
+       +'<div style="margin-top:8px;background:#2d6a4f;border-radius:6px;padding:8px;text-align:center;"><span style="font-size:8px;color:#fff;font-weight:600;">Continue to delivery</span></div></div>'},
+    {title:'After — CVV explained calmly',bad:false,
+     html:'<div style="background:#2d6a4f;height:28px;display:flex;align-items:center;padding:0 12px;"><span style="font-size:9px;color:#fff;font-weight:600;">Payment</span><span style="margin-left:auto;font-size:8px;color:rgba(255,255,255,.7);">Step 3 of 3</span></div>'
+       +'<div style="padding:10px;">'
+       +'<p style="font-size:9px;font-weight:500;color:#1a1916;margin-bottom:8px;">Payment details</p>'
+       +'<div style="border:1.5px solid #d1fae5;border-radius:6px;padding:8px;margin-bottom:6px;"><p style="font-size:7px;color:#9a9790;margin-bottom:3px;">Card number</p><p style="font-size:10px;color:#1a1916;letter-spacing:2px;">&#8729;&#8729;&#8729;&#8729; &#8729;&#8729;&#8729;&#8729; &#8729;&#8729;&#8729;&#8729; 4291</p></div>'
+       +'<div style="display:flex;gap:6px;margin-bottom:6px;">'
+       +'<div style="flex:1;border:1.5px solid #d1fae5;border-radius:6px;padding:8px;"><p style="font-size:7px;color:#9a9790;margin-bottom:3px;">Expiry</p><p style="font-size:10px;color:#1a1916;">09/27</p></div>'
+       +'<div style="flex:1;border:1.5px solid #d1fae5;border-radius:6px;padding:8px;"><p style="font-size:7px;color:#9a9790;margin-bottom:2px;">CVV (?)</p><p style="font-size:10px;color:#1a1916;">&#8729;&#8729;&#8729;</p></div></div>'
+       +'<div style="background:#f0fdf4;border-radius:5px;padding:6px 8px;margin-bottom:8px;"><p style="font-size:7px;color:#166534;">The 3-digit code on the back of your card. We do not store this.</p></div>'
+       +'<div style="background:#2d6a4f;border-radius:6px;padding:9px;text-align:center;"><span style="font-size:9px;color:#fff;font-weight:600;">Pay securely</span></div></div>'}
+  ];
+  var out = '<div class="hifi-section"><p class="hifi-label">Hi-fidelity screens — checkout flow (mobile)</p>'
+    +'<div style="display:flex;gap:16px;overflow-x:auto;padding-bottom:8px;">';
+  for(var i=0;i<screens.length;i++){
+    var sc = screens[i];
+    out += '<div style="flex-shrink:0;width:170px;">'
+      +'<p style="font-size:10px;color:#5a5850;text-align:center;margin-bottom:8px;">'+sc.title+'</p>'
+      +'<div style="background:#1a1916;border-radius:24px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.2);">'
+      +'<div style="background:#fff;border-radius:18px;overflow:hidden;'+(sc.bad?'border:2px solid #fee2e2;':'')+'">'+sc.html+'</div></div></div>';
+  }
+  out += '</div></div>';
+  return out;
+}
+
+function renderDashboardScreens() {
+  var patients = [
+    {name:'Ravi Kumar',bed:'3B-04',age:'67M',alert:'HIGH',ac:'#ef4444',ab:'#fef2f2',bp:'168/95',spo2:'94%',tag:'Hypertension'},
+    {name:'Meena Sundar',bed:'3B-05',age:'52F',alert:'WATCH',ac:'#f59e0b',ab:'#fffbeb',bp:'138/82',spo2:'98%',tag:'Diabetic'},
+    {name:'Arjun Mehta',bed:'3B-06',age:'38M',alert:'STABLE',ac:'#22c55e',ab:'#f0fdf4',bp:'122/78',spo2:'99%',tag:'Post-op D2'}
+  ];
+  var patientCards = '';
+  for(var i=0;i<patients.length;i++){
+    var pt = patients[i];
+    patientCards += '<div style="background:#fff;padding:12px;">'
+      +'<div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:6px;">'
+      +'<div><p style="font-size:10px;font-weight:600;color:#1a1916;">'+pt.name+'</p><p style="font-size:8px;color:#9a9790;">'+pt.bed+' · '+pt.age+'</p></div>'
+      +'<span style="font-size:7px;padding:2px 6px;border-radius:8px;font-weight:700;background:'+pt.ab+';color:'+pt.ac+';">'+pt.alert+'</span></div>'
+      +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:6px;">'
+      +'<div style="background:#f8fafc;border-radius:4px;padding:5px 7px;"><p style="font-size:7px;color:#94a3b8;">BP</p><p style="font-size:10px;font-weight:600;color:#1a1916;">'+pt.bp+'</p></div>'
+      +'<div style="background:#f8fafc;border-radius:4px;padding:5px 7px;"><p style="font-size:7px;color:#94a3b8;">SpO2</p><p style="font-size:10px;font-weight:600;color:#1a1916;">'+pt.spo2+'</p></div></div>'
+      +'<span style="font-size:8px;padding:2px 8px;background:#f1f5f9;border-radius:10px;color:#475569;">'+pt.tag+'</span></div>';
+  }
+  var headers = ['ID','Name','Age','Ward','Bed','Diagnosis','Alerts'];
+  var headerRow = '';
+  for(var h=0;h<headers.length;h++) headerRow += '<div style="padding:5px 2px;border-right:1px solid #f1f5f9;overflow:hidden;">'+headers[h]+'</div>';
+  var oldRows = [
+    ['P-0041','Ravi Kumar','67','3B','Bed 4','Hypertension','!!!'],
+    ['P-0042','Meena S.','52','3B','Bed 5','Diabetic','!'],
+    ['P-0043','Arjun M.','38','3B','Bed 6','Post-op','—']
+  ];
+  var oldTableRows = '';
+  for(var r=0;r<oldRows.length;r++){
+    var row = oldRows[r];
+    var cells = '';
+    for(var c=0;c<row.length;c++){
+      var cellColor = (c===6 && row[c]!=='—')?'#ef4444':'#374151';
+      cells += '<div style="padding:5px 2px;border-right:1px solid #f8fafc;color:'+cellColor+';overflow:hidden;white-space:nowrap;">'+row[c]+'</div>';
+    }
+    oldTableRows += '<div style="display:grid;grid-template-columns:repeat(7,1fr);border-bottom:1px solid #f8fafc;font-size:7px;text-align:center;">'+cells+'</div>';
+  }
+  return '<div class="hifi-section"><p class="hifi-label">Hi-fidelity screens — patient dashboard (tablet, ward use)</p>'
+    +'<div style="margin-bottom:16px;">'
+    +'<p style="font-size:10px;color:#5a5850;margin-bottom:10px;">Before — information buried, high cognitive load</p>'
+    +'<div style="background:#fff;border-radius:10px;border:2px solid #fee2e2;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.06);">'
+    +'<div style="background:#1e40af;height:32px;display:flex;align-items:center;padding:0 14px;gap:10px;"><span style="font-size:10px;color:#fff;font-weight:600;">MedOS Dashboard v2.1</span><span style="margin-left:auto;font-size:8px;color:rgba(255,255,255,.6);">Ward 3B · 14 patients</span></div>'
+    +'<div style="display:grid;grid-template-columns:repeat(7,1fr);border-bottom:1px solid #f1f5f9;font-size:7px;color:#94a3b8;text-align:center;">'+headerRow+'</div>'
+    +oldTableRows
+    +'<p style="font-size:8px;color:#94a3b8;padding:8px 14px;">Scroll down to see vital signs</p></div></div>'
+    +'<div><p style="font-size:10px;color:#5a5850;margin-bottom:10px;">After — decision-first, peripheral-vision designed</p>'
+    +'<div style="background:#fff;border-radius:10px;border:2px solid #bbf7d0;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.06);">'
+    +'<div style="background:#1a1916;height:36px;display:flex;align-items:center;padding:0 16px;gap:12px;">'
+    +'<span style="font-size:10px;color:#f5f3ee;font-weight:600;">Ward 3B</span>'
+    +'<div style="background:#ef4444;border-radius:10px;padding:2px 8px;"><span style="font-size:8px;color:#fff;font-weight:600;">2 critical alerts</span></div>'
+    +'<span style="margin-left:auto;font-size:8px;color:#9a9790;">Dr. Priya N. · 14:32</span></div>'
+    +'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#f1f5f9;">'+patientCards+'</div>'
+    +'<div style="padding:8px 16px;border-top:1px solid #f1f5f9;display:flex;gap:8px;">'
+    +'<div style="flex:1;height:30px;background:#f8fafc;border-radius:6px;border:1px solid #e2e8f0;display:flex;align-items:center;padding:0 10px;"><span style="font-size:8px;color:#94a3b8;">Search patient name or bed...</span></div>'
+    +'<div style="height:30px;padding:0 12px;background:#1a1916;border-radius:6px;display:flex;align-items:center;"><span style="font-size:8px;color:#f5f3ee;font-weight:500;">+ Add note</span></div></div>'
+    +'</div></div></div>';
+}
+
+function renderInvestScreens() {
+  return '<div class="hifi-section"><p class="hifi-label">Hi-fidelity screens — investment app for first-timers</p>'
+    +'<div style="display:flex;gap:16px;overflow-x:auto;padding-bottom:8px;">'
+    +'<div style="flex-shrink:0;width:170px;">'
+    +'<p style="font-size:10px;color:#5a5850;text-align:center;margin-bottom:8px;">Before — jargon overload</p>'
+    +'<div style="background:#1a1916;border-radius:24px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.2);">'
+    +'<div style="background:#fff;border-radius:18px;overflow:hidden;border:2px solid #fee2e2;">'
+    +'<div style="background:#1e40af;height:28px;display:flex;align-items:center;padding:0 12px;"><span style="font-size:9px;color:#fff;font-weight:600;">InvestPro</span></div>'
+    +'<div style="padding:10px;">'
+    +'<p style="font-size:7px;color:#374151;font-weight:600;margin-bottom:6px;">Select Investment Type</p>'
+    +'<div style="border:1px solid #e5e7eb;border-radius:4px;padding:6px;margin-bottom:5px;font-size:7px;color:#374151;">Equity Mutual Fund (ELSS)</div>'
+    +'<div style="border:1px solid #e5e7eb;border-radius:4px;padding:6px;margin-bottom:5px;font-size:7px;color:#374151;">SIP — NAV based</div>'
+    +'<div style="border:1px solid #e5e7eb;border-radius:4px;padding:6px;margin-bottom:5px;font-size:7px;color:#374151;">Debt Fund (XIRR 7.2%)</div>'
+    +'<div style="margin-top:8px;padding:6px;background:#fee2e2;border-radius:4px;border:1px solid #fca5a5;"><p style="font-size:7px;color:#dc2626;">Please select mandatory fields</p></div>'
+    +'</div></div></div></div>'
+    +'<div style="flex-shrink:0;width:170px;">'
+    +'<p style="font-size:10px;color:#5a5850;text-align:center;margin-bottom:8px;">After — plain language, personalised</p>'
+    +'<div style="background:#1a1916;border-radius:24px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.2);">'
+    +'<div style="background:#fff;border-radius:18px;overflow:hidden;border:2px solid #d8f3dc;">'
+    +'<div style="background:#92400e;height:28px;display:flex;align-items:center;padding:0 12px;"><span style="font-size:9px;color:#fff;font-weight:600;">Grow</span><span style="margin-left:auto;font-size:8px;color:rgba(255,255,255,.7);">Step 2 of 4</span></div>'
+    +'<div style="padding:10px;">'
+    +'<p style="font-size:8px;font-weight:500;color:#1a1916;margin-bottom:4px;">How do you want to invest?</p>'
+    +'<p style="font-size:7px;color:#9a9790;margin-bottom:8px;">No wrong answers — we will explain each one.</p>'
+    +'<div style="border:2px solid #d97706;border-radius:6px;padding:8px;margin-bottom:5px;background:#fef3c7;">'
+    +'<p style="font-size:8px;font-weight:600;color:#92400e;">Monthly — like a gym subscription</p>'
+    +'<p style="font-size:7px;color:#b45309;">Fixed amount every month. Easiest to start.</p></div>'
+    +'<div style="border:1px solid #e5e7eb;border-radius:6px;padding:8px;margin-bottom:5px;">'
+    +'<p style="font-size:8px;font-weight:500;color:#374151;">One-time amount</p>'
+    +'<p style="font-size:7px;color:#9a9790;">Invest when you have extra money.</p></div>'
+    +'</div></div></div></div>'
+    +'<div style="flex-shrink:0;width:170px;">'
+    +'<p style="font-size:10px;color:#5a5850;text-align:center;margin-bottom:8px;">After — progress dashboard</p>'
+    +'<div style="background:#1a1916;border-radius:24px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.2);">'
+    +'<div style="background:#fff;border-radius:18px;overflow:hidden;">'
+    +'<div style="background:#92400e;height:28px;display:flex;align-items:center;padding:0 12px;"><span style="font-size:9px;color:#fff;font-weight:600;">Your money</span></div>'
+    +'<div style="padding:10px;">'
+    +'<p style="font-size:7px;color:#9a9790;margin-bottom:2px;">Total invested</p>'
+    +'<p style="font-size:18px;font-weight:600;color:#1a1916;margin-bottom:2px;">24,000</p>'
+    +'<p style="font-size:8px;color:#16a34a;margin-bottom:10px;">+1,240 this month (5.2%)</p>'
+    +'<div style="background:#fef3c7;border-radius:6px;padding:8px;margin-bottom:6px;">'
+    +'<p style="font-size:7px;color:#92400e;margin-bottom:2px;">Monthly SIP</p>'
+    +'<p style="font-size:10px;font-weight:600;color:#1a1916;">2,000</p>'
+    +'<p style="font-size:7px;color:#9a9790;">Next: 15 Jan</p></div>'
+    +'<p style="font-size:7px;color:#9a9790;font-style:italic;">Your money is growing. Keep going.</p>'
+    +'</div></div></div></div>'
+    +'</div></div>';
+}
+
+function renderEdtechScreens() {
+  return '<div class="hifi-section"><p class="hifi-label">Hi-fidelity screens — learning app redesign</p>'
+    +'<div style="display:flex;gap:16px;overflow-x:auto;padding-bottom:8px;">'
+    +'<div style="flex-shrink:0;width:170px;">'
+    +'<p style="font-size:10px;color:#5a5850;text-align:center;margin-bottom:8px;">Before — subject-first, confusing</p>'
+    +'<div style="background:#1a1916;border-radius:24px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.2);">'
+    +'<div style="background:#fff;border-radius:18px;overflow:hidden;border:2px solid #fee2e2;">'
+    +'<div style="background:#1e40af;height:28px;display:flex;align-items:center;padding:0 12px;"><span style="font-size:9px;color:#fff;font-weight:600;">EduSpace</span></div>'
+    +'<div style="padding:10px;">'
+    +'<div style="display:flex;gap:4px;margin-bottom:8px;overflow-x:auto;">'
+    +'<div style="flex-shrink:0;padding:4px 8px;background:#1e40af;border-radius:10px;font-size:7px;color:#fff;">Math</div>'
+    +'<div style="flex-shrink:0;padding:4px 8px;background:#f1f5f9;border-radius:10px;font-size:7px;color:#374151;">Science</div>'
+    +'<div style="flex-shrink:0;padding:4px 8px;background:#f1f5f9;border-radius:10px;font-size:7px;color:#374151;">English</div>'
+    +'<div style="flex-shrink:0;padding:4px 8px;background:#f1f5f9;border-radius:10px;font-size:7px;color:#374151;">History</div></div>'
+    +'<div style="font-size:7px;color:#374151;font-weight:500;margin-bottom:4px;">Chapter 4 — Algebra</div>'
+    +'<div style="background:#f1f5f9;border-radius:4px;padding:4px 6px;margin-bottom:3px;font-size:7px;color:#374151;">4.1 Introduction</div>'
+    +'<div style="background:#f1f5f9;border-radius:4px;padding:4px 6px;margin-bottom:3px;font-size:7px;color:#374151;">4.2 Linear equations</div>'
+    +'<div style="background:#f1f5f9;border-radius:4px;padding:4px 6px;margin-bottom:3px;font-size:7px;color:#374151;">4.3 Problems — set A</div>'
+    +'<div style="font-size:7px;color:#9a9790;margin-top:6px;">Go to: Assignments &gt; Due &gt; Today</div>'
+    +'</div></div></div></div>'
+    +'<div style="flex-shrink:0;width:170px;">'
+    +'<p style="font-size:10px;color:#5a5850;text-align:center;margin-bottom:8px;">After — urgency-first home</p>'
+    +'<div style="background:#1a1916;border-radius:24px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.2);">'
+    +'<div style="background:#fff;border-radius:18px;overflow:hidden;border:2px solid #fecdd3;">'
+    +'<div style="background:#9f1239;height:28px;display:flex;align-items:center;padding:0 12px;"><span style="font-size:9px;color:#fff;font-weight:600;">Hi, Arjun</span><span style="margin-left:auto;font-size:8px;color:rgba(255,255,255,.7);">Grade 9</span></div>'
+    +'<div style="padding:10px;">'
+    +'<p style="font-size:7px;color:#9a9790;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;">Due today</p>'
+    +'<div style="background:#fff0f3;border-radius:6px;padding:8px;margin-bottom:5px;border-left:3px solid #9f1239;">'
+    +'<p style="font-size:8px;font-weight:600;color:#9f1239;">Algebra — Problem Set B</p>'
+    +'<p style="font-size:7px;color:#9a9790;">Due 5:00 PM · 20 mins</p></div>'
+    +'<p style="font-size:7px;color:#9a9790;text-transform:uppercase;letter-spacing:.05em;margin:8px 0 6px;">Pick up where you left off</p>'
+    +'<div style="background:#f1f5f9;border-radius:6px;padding:8px;">'
+    +'<p style="font-size:8px;font-weight:500;color:#374151;">Science — Ch 3 Notes</p>'
+    +'<div style="background:#e5e7eb;border-radius:3px;height:4px;margin-top:4px;"><div style="background:#9f1239;height:4px;border-radius:3px;width:65%;"></div></div>'
+    +'<p style="font-size:7px;color:#9a9790;margin-top:2px;">65% done</p></div>'
+    +'</div></div></div></div>'
+    +'</div></div>';
+}
+
+// ── CASE STUDY CONTENT BUILDER ──
+function buildCaseContent(data) {
+  var html = '';
+  for(var i=0;i<data.sections.length;i++){
+    var sec = data.sections[i];
+    if(sec.id==='hifi'){
+      html += '<div class="cs-section" data-step="3" id="cs-step-3">'
+        +'<p class="cs-section-label">Hi-fidelity screens</p>'
+        +renderHifi(data.hifi, data.accentColor)
+        +'</div>';
+      continue;
+    }
+    var stepMap = {problem:0,research:1,thinking:2,outcome:4};
+    var step = stepMap[sec.id] !== undefined ? stepMap[sec.id] : 0;
+    html += '<div class="cs-section" data-step="'+step+'" id="cs-step-'+step+'">';
+    html += '<p class="cs-section-label">'+sec.label+'</p>';
+    html += '<p class="cs-body-text">'+sec.body+'</p>';
+    if(sec.quote) html += '<div class="cs-quote"><p class="cs-quote-text">"'+sec.quote+'"</p><p class="cs-quote-attr">— '+sec.quoteAttr+'</p></div>';
+    if(sec.chips){
+      html += '<div class="insight-row">';
+      for(var c=0;c<sec.chips.length;c++) html += '<span class="insight-chip">'+sec.chips[c]+'</span>';
+      html += '</div>';
+    }
+    if(sec.rejectedChips){
+      html += '<p style="font-size:11px;color:var(--ink3);margin:10px 0 5px;">Rejected approaches:</p><div class="insight-row">';
+      for(var rc=0;rc<sec.rejectedChips.length;rc++) html += '<span class="insight-chip rejected">x '+sec.rejectedChips[rc]+'</span>';
+      html += '</div>';
+    }
+    if(sec.chosenChips){
+      html += '<p style="font-size:11px;color:var(--green);margin:8px 0 5px;">What we did instead:</p><div class="insight-row">';
+      for(var cc=0;cc<sec.chosenChips.length;cc++) html += '<span class="insight-chip" style="background:#d8f3dc;color:#2d6a4f;border-color:transparent;">&#10003; '+sec.chosenChips[cc]+'</span>';
+      html += '</div>';
+    }
+    if(sec.metrics){
+      html += '<div class="outcome-grid">';
+      for(var m=0;m<sec.metrics.length;m++) html += '<div class="outcome-cell" style="background:'+data.accentBg+';"><span class="outcome-num" style="color:'+data.accentColor+';">'+sec.metrics[m].num+'</span><span class="outcome-label" style="color:'+data.accentColor+';">'+sec.metrics[m].label+'</span></div>';
+      html += '</div>';
+    }
+    if(sec.reflection) html += '<div class="cs-reflection"><p class="cs-reflection-label">What I would do differently</p><p class="cs-reflection-text">"'+sec.reflection+'"</p></div>';
+    html += '</div>';
+  }
+  return html;
+}
+
+// ── OPEN CASE STUDY ──
+var currentCaseSection = 'home';
+function openCase(key) {
+  var data = cases[key];
+  if(!data) return;
+  currentCaseSection = data.section;
+  var backBtn = document.getElementById('cs-back-btn');
+  backBtn.setAttribute('data-section', data.section);
+  backBtn.onclick = function(){ showPage(this.getAttribute('data-section')); };
+  document.getElementById('cs-nav-title').textContent = data.navTitle;
+  document.getElementById('cs-nav-count').textContent = (data.index+1)+' of 4';
+  document.getElementById('cs-hero').style.background = data.accentBg;
+  document.getElementById('cs-eyebrow').textContent = data.eyebrow;
+  document.getElementById('cs-eyebrow').style.color = data.accentColor;
+  document.getElementById('cs-hero-title').textContent = data.heroTitle;
+  document.getElementById('cs-hero-annotation').textContent = data.annotation;
+  document.getElementById('cs-hero-annotation').style.color = data.accentColor;
+  document.getElementById('cs-hero-shapes').innerHTML = data.shapeSvg;
+  document.getElementById('cs-progress-fill').style.background = data.accentColor;
+  document.getElementById('cs-role').textContent = data.role;
+  document.getElementById('cs-duration').textContent = data.duration;
+  document.getElementById('cs-outcome-tldr').textContent = data.outcomeTldr;
+  document.getElementById('cs-content').innerHTML = buildCaseContent(data);
+  document.getElementById('cs-next-title').textContent = data.nextTitle;
+  var nextBtn = document.getElementById('cs-next-btn');
+  nextBtn.setAttribute('data-next', data.nextKey);
+  nextBtn.onclick = function(){ openCase(this.getAttribute('data-next')); };
+  var wrap = document.getElementById('cs-wrap');
+  wrap.scrollTop = 0;
+  document.querySelectorAll('.cs-tl-dot').forEach(function(d){ d.classList.remove('active'); });
+  document.querySelectorAll('.cs-tl-label').forEach(function(l){ l.classList.remove('active'); });
+  var firstDot = document.querySelector('.cs-tl-dot');
+  var firstLabel = document.querySelector('.cs-tl-label');
+  if(firstDot) firstDot.classList.add('active');
+  if(firstLabel) firstLabel.classList.add('active');
+  showPage('casestudy');
+}
+
+// ── SCROLL PROGRESS + SIDE TIMELINE ──
+document.getElementById('cs-wrap').addEventListener('scroll', function(){
+  var wrap = this;
+  var pct = wrap.scrollTop / (wrap.scrollHeight - wrap.clientHeight) * 100;
+  document.getElementById('cs-progress-fill').style.width = Math.min(pct,100)+'%';
+  var steps = document.querySelectorAll('#cs-content .cs-section');
+  var viewMid = wrap.scrollTop + wrap.clientHeight * 0.4;
+  var active = 0;
+  steps.forEach(function(s){
+    if(s.offsetTop <= viewMid) active = parseInt(s.dataset.step||0);
+  });
+  document.querySelectorAll('.cs-tl-dot').forEach(function(d,i){ d.classList.toggle('active', i<=active); });
+  document.querySelectorAll('.cs-tl-label').forEach(function(l,i){ l.classList.toggle('active', i===active); });
+});
+
+// ── SPA NAVIGATION ──
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+  var pg = document.getElementById('page-'+id);
+  if(pg) pg.classList.add('active');
+  document.querySelectorAll('.nav-links button').forEach(function(b){ b.classList.remove('active'); });
+  var btn = document.getElementById('nav-'+id);
+  if(btn) btn.classList.add('active');
+  var inner = document.querySelector('#page-'+id+' .inner-page');
+  if(inner) inner.scrollTop=0;
+}
+
+// ── FLOATING WORDS ──
+var floatWords = ['friction','clarity','systems','empathy','0.8s','the pivot','why?','intentional','delight','constraints','flow state','the user','silence','feedback','discovery','invisible','earned trust','10 years','pixels','rhythm','pattern','affordance','mental model','the brief','iterate'];
+function spawnWords() {
+  var wrap = document.getElementById('neural-wrap');
+  for(var i=0;i<floatWords.length;i++){
+    var el = document.createElement('div');
+    el.className = 'float-word';
+    el.textContent = floatWords[i];
+    var left = 8 + Math.random()*82;
+    var top = 15 + Math.random()*70;
+    var dur = 12 + Math.random()*18;
+    var delay = Math.random()*-20;
+    var rot = (Math.random()-0.5)*8;
+    el.style.cssText = 'left:'+left+'%;top:'+top+'%;--r:'+rot+'deg;animation-duration:'+dur+'s;animation-delay:'+delay+'s;font-size:'+(11+Math.random()*4)+'px;';
+    wrap.insertBefore(el, wrap.firstChild);
+  }
+}
+spawnWords();
+
+// ── NEURAL LINES ──
+function drawNeuralLines() {
+  var svg = document.getElementById('neural-svg');
+  var wrap = document.getElementById('neural-wrap');
+  var wRect = wrap.getBoundingClientRect();
+  var nodeIds = ['node-gallery','node-workshop','node-lab','node-napkin','node-stage','node-garden'];
+  var centers = nodeIds.map(function(id){
+    var el = document.getElementById(id);
+    var r = el.getBoundingClientRect();
+    return {x:r.left-wRect.left+r.width/2, y:r.top-wRect.top+r.height/2};
+  });
+  var connections = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[0,2],[1,4],[2,5],[1,3],[0,4]];
+  svg.innerHTML='';
+  svg.setAttribute('viewBox','0 0 '+wRect.width+' '+wRect.height);
+  var ellipse = document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+  ellipse.setAttribute('cx',wRect.width*.5); ellipse.setAttribute('cy',wRect.height*.56);
+  ellipse.setAttribute('rx',wRect.width*.37); ellipse.setAttribute('ry',wRect.height*.25);
+  ellipse.setAttribute('fill','none'); ellipse.setAttribute('stroke','rgba(26,25,22,0.045)');
+  ellipse.setAttribute('stroke-width','1.5'); ellipse.setAttribute('stroke-dasharray','6 12');
+  svg.appendChild(ellipse);
+  connections.forEach(function(conn,i){
+    var a=conn[0],b=conn[1];
+    var pid='mp-'+i;
+    var path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('id',pid);
+    path.setAttribute('d','M'+centers[a].x+','+centers[a].y+' L'+centers[b].x+','+centers[b].y);
+    path.setAttribute('fill','none');
+    path.setAttribute('stroke',i<6?'rgba(26,25,22,0.1)':'rgba(26,25,22,0.05)');
+    path.setAttribute('stroke-width','1');
+    path.setAttribute('stroke-dasharray',i<6?'4 8':'2 14');
+    svg.appendChild(path);
+    var dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    dot.setAttribute('r','2'); dot.setAttribute('fill','rgba(26,25,22,0.22)');
+    var anim=document.createElementNS('http://www.w3.org/2000/svg','animateMotion');
+    anim.setAttribute('dur',(5+i*.9)+'s'); anim.setAttribute('repeatCount','indefinite'); anim.setAttribute('calcMode','linear');
+    var mpath=document.createElementNS('http://www.w3.org/2000/svg','mpath');
+    mpath.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href','#'+pid);
+    anim.appendChild(mpath); dot.appendChild(anim); svg.appendChild(dot);
+  });
+}
+setTimeout(drawNeuralLines,120);
+window.addEventListener('resize',drawNeuralLines);
+
+// ── FILTERS ──
+function filterCards(pill,gridId){
+  var container = document.getElementById(gridId);
+  var pills = container.closest('.inner-content').querySelectorAll('.filter-pill');
+  pills.forEach(function(p){ p.classList.remove('active'); });
+  pill.classList.add('active');
+  var filter = pill.dataset.filter;
+  container.querySelectorAll('[data-type]').forEach(function(card){
+    card.style.display = (filter==='all'||card.dataset.type===filter)?'':'none';
+  });
+}
+
+// ── TIMELINE DRAG ──
+var track = document.getElementById('timeline');
+var dragging=false,startX=0,sl=0;
+track.addEventListener('mousedown',function(e){ dragging=true; startX=e.pageX; sl=track.scrollLeft; });
+document.addEventListener('mouseup',function(){ dragging=false; });
+document.addEventListener('mousemove',function(e){ if(dragging) track.scrollLeft=sl-(e.pageX-startX); });
+document.querySelectorAll('.timeline-dot').forEach(function(dot){
+  dot.addEventListener('click',function(){
+    document.querySelectorAll('.timeline-dot').forEach(function(d){ d.classList.remove('active'); });
+    dot.classList.add('active');
+  });
+});
+</script>
+</body></html>
